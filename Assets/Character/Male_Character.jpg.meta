@@ -1,0 +1,936 @@
+fileFormatVersion: 2
+guid: 74507059b72a48b46859bd34c970031f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8925514377772482129
+    second: Male_Character_0
+  - first:
+      213: -5277662374933417211
+    second: Male_Character_1
+  - first:
+      213: 7575302440132535023
+    second: Male_Character_2
+  - first:
+      213: 8093581340671664140
+    second: Male_Character_3
+  - first:
+      213: 1874107151519374436
+    second: Male_Character_4
+  - first:
+      213: 7931056907615103548
+    second: Male_Character_5
+  - first:
+      213: 1025967426429951675
+    second: Male_Character_6
+  - first:
+      213: -7108571773748601579
+    second: Male_Character_7
+  - first:
+      213: 6138363864540943410
+    second: Male_Character_8
+  - first:
+      213: -8879822570812153846
+    second: Male_Character_9
+  - first:
+      213: -5673321802936007447
+    second: Male_Character_10
+  - first:
+      213: -1089350813420511682
+    second: Male_Character_11
+  - first:
+      213: -1885080635327050341
+    second: Male_Character_12
+  - first:
+      213: -1871792392603023987
+    second: Male_Character_13
+  - first:
+      213: 2533416806275837669
+    second: Male_Character_14
+  - first:
+      213: 9069958367724445363
+    second: Male_Character_15
+  - first:
+      213: 2233356461062985687
+    second: Male_Character_16
+  - first:
+      213: 4947822496335644024
+    second: Male_Character_17
+  - first:
+      213: 1880413016861277844
+    second: Male_Character_18
+  - first:
+      213: 4031556304910782941
+    second: Male_Character_19
+  - first:
+      213: -3928221476160478359
+    second: Male_Character_20
+  - first:
+      213: 7572359124206954682
+    second: Male_Character_21
+  - first:
+      213: -5923732586243495281
+    second: Male_Character_22
+  - first:
+      213: -2942483200165079266
+    second: Male_Character_23
+  - first:
+      213: 1779286356435954192
+    second: Male_Character_24
+  - first:
+      213: -2597970438305347687
+    second: Male_Character_25
+  - first:
+      213: 6021619286073904971
+    second: Male_Character_26
+  - first:
+      213: -770847944348426314
+    second: Male_Character_27
+  - first:
+      213: 995991165416192472
+    second: Male_Character_28
+  - first:
+      213: -3748226057805930976
+    second: Male_Character_29
+  - first:
+      213: -8534136476653114156
+    second: Male_Character_30
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Male_Character_0
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 612
+        width: 55
+        height: 132
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa1ca3b76f3322480800000000000000
+      internalID: -8925514377772482129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Male_Character_1
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 611
+        width: 57
+        height: 133
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50336a1480af1c6b0800000000000000
+      internalID: -5277662374933417211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Male_Character_2
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 611
+        width: 56
+        height: 132
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe2ef320f61e02960800000000000000
+      internalID: 7575302440132535023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Male_Character_3
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 611
+        width: 55
+        height: 132
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c00e673095d225070800000000000000
+      internalID: 8093581340671664140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Male_Character_4
+      rect:
+        serializedVersion: 2
+        x: 607
+        y: 611
+        width: 59
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46cd45d568a220a10800000000000000
+      internalID: 1874107151519374436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Male_Character_5
+      rect:
+        serializedVersion: 2
+        x: 745
+        y: 612
+        width: 56
+        height: 131
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3a6ec7ac36c01e60800000000000000
+      internalID: 7931056907615103548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Male_Character_6
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 420
+        width: 56
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbe9a7340f7fc3e00800000000000000
+      internalID: 1025967426429951675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Male_Character_7
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 419
+        width: 60
+        height: 137
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51d985572a7495d90800000000000000
+      internalID: -7108571773748601579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Male_Character_8
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 420
+        width: 60
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2349e009969df2550800000000000000
+      internalID: 6138363864540943410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Male_Character_9
+      rect:
+        serializedVersion: 2
+        x: 468
+        y: 418
+        width: 62
+        height: 138
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a00ee3e4b6884c480800000000000000
+      internalID: -8879822570812153846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Male_Character_10
+      rect:
+        serializedVersion: 2
+        x: 606
+        y: 414
+        width: 63
+        height: 142
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e44587f0ef4441b0800000000000000
+      internalID: -5673321802936007447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Male_Character_11
+      rect:
+        serializedVersion: 2
+        x: 743
+        y: 419
+        width: 59
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3e9942f439d1e0f0800000000000000
+      internalID: -1089350813420511682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Male_Character_12
+      rect:
+        serializedVersion: 2
+        x: 886
+        y: 420
+        width: 56
+        height: 135
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9d0d565629d6d5e0800000000000000
+      internalID: -1885080635327050341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Male_Character_13
+      rect:
+        serializedVersion: 2
+        x: 1022
+        y: 419
+        width: 61
+        height: 135
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d854e917cbe0606e0800000000000000
+      internalID: -1871792392603023987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Male_Character_14
+      rect:
+        serializedVersion: 2
+        x: 1159
+        y: 420
+        width: 68
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ee6316a921882320800000000000000
+      internalID: 2533416806275837669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Male_Character_15
+      rect:
+        serializedVersion: 2
+        x: 1304
+        y: 420
+        width: 58
+        height: 135
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3be1ccba417fedd70800000000000000
+      internalID: 9069958367724445363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Male_Character_16
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 221
+        width: 65
+        height: 113
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d79b765ed97efe10800000000000000
+      internalID: 2233356461062985687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Male_Character_17
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 222
+        width: 64
+        height: 112
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 875c5c188523aa440800000000000000
+      internalID: 4947822496335644024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Male_Character_18
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 220
+        width: 58
+        height: 142
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49e790d0da1981a10800000000000000
+      internalID: 1880413016861277844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Male_Character_19
+      rect:
+        serializedVersion: 2
+        x: 585
+        y: 235
+        width: 65
+        height: 146
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd191366917f2f730800000000000000
+      internalID: 4031556304910782941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Male_Character_20
+      rect:
+        serializedVersion: 2
+        x: 741
+        y: 244
+        width: 87
+        height: 141
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 963e46a41672c79c0800000000000000
+      internalID: -3928221476160478359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Male_Character_21
+      rect:
+        serializedVersion: 2
+        x: 929
+        y: 219
+        width: 65
+        height: 138
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab82b0ed08c661960800000000000000
+      internalID: 7572359124206954682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Male_Character_22
+      rect:
+        serializedVersion: 2
+        x: 1114
+        y: 221
+        width: 64
+        height: 113
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8aec8c199caacda0800000000000000
+      internalID: -5923732586243495281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Male_Character_23
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 37
+        width: 91
+        height: 134
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e171b909e133a27d0800000000000000
+      internalID: -2942483200165079266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Male_Character_24
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 40
+        width: 90
+        height: 134
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01a601d938b41b810800000000000000
+      internalID: 1779286356435954192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Male_Character_25
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 37
+        width: 84
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99708d7a6a722fbd0800000000000000
+      internalID: -2597970438305347687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Male_Character_26
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 36
+        width: 89
+        height: 138
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4f831736d6119350800000000000000
+      internalID: 6021619286073904971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Male_Character_27
+      rect:
+        serializedVersion: 2
+        x: 743
+        y: 37
+        width: 91
+        height: 138
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bf9545f0e56d45f0800000000000000
+      internalID: -770847944348426314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Male_Character_28
+      rect:
+        serializedVersion: 2
+        x: 919
+        y: 37
+        width: 90
+        height: 135
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d93f0e10b872dd00800000000000000
+      internalID: 995991165416192472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Male_Character_29
+      rect:
+        serializedVersion: 2
+        x: 1090
+        y: 36
+        width: 93
+        height: 137
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02e5d966240abfbc0800000000000000
+      internalID: -3748226057805930976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Male_Character_30
+      rect:
+        serializedVersion: 2
+        x: 1269
+        y: 36
+        width: 92
+        height: 136
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dc236c1718a09980800000000000000
+      internalID: -8534136476653114156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 9fc4262ed2bdc0142bd1d5aa21aa39b2
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Male_Character_0: -8925514377772482129
+      Male_Character_1: -5277662374933417211
+      Male_Character_10: -5673321802936007447
+      Male_Character_11: -1089350813420511682
+      Male_Character_12: -1885080635327050341
+      Male_Character_13: -1871792392603023987
+      Male_Character_14: 2533416806275837669
+      Male_Character_15: 9069958367724445363
+      Male_Character_16: 2233356461062985687
+      Male_Character_17: 4947822496335644024
+      Male_Character_18: 1880413016861277844
+      Male_Character_19: 4031556304910782941
+      Male_Character_2: 7575302440132535023
+      Male_Character_20: -3928221476160478359
+      Male_Character_21: 7572359124206954682
+      Male_Character_22: -5923732586243495281
+      Male_Character_23: -2942483200165079266
+      Male_Character_24: 1779286356435954192
+      Male_Character_25: -2597970438305347687
+      Male_Character_26: 6021619286073904971
+      Male_Character_27: -770847944348426314
+      Male_Character_28: 995991165416192472
+      Male_Character_29: -3748226057805930976
+      Male_Character_3: 8093581340671664140
+      Male_Character_30: -8534136476653114156
+      Male_Character_4: 1874107151519374436
+      Male_Character_5: 7931056907615103548
+      Male_Character_6: 1025967426429951675
+      Male_Character_7: -7108571773748601579
+      Male_Character_8: 6138363864540943410
+      Male_Character_9: -8879822570812153846
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

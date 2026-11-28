@@ -1,0 +1,1157 @@
+fileFormatVersion: 2
+guid: 7272b5bb1e6f4ef4faed74a5303bd426
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1504339826508290956
+    second: Pawlse Title_0
+  - first:
+      213: -3648180961785429538
+    second: Pawlse Title_1
+  - first:
+      213: 7103081009778401072
+    second: Pawlse Title_2
+  - first:
+      213: 5534984225221974744
+    second: Pawlse Title_3
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Pawlse Title_0
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 849
+        width: 481
+        height: 129
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: 0, y: -275}
+        - {x: 47.5, y: 0}
+        - {x: 0, y: 275}
+        - {x: -47.5, y: 0}
+      physicsShape:
+      - - {x: 0, y: -275}
+        - {x: 47.5, y: 0}
+        - {x: 0, y: 275}
+        - {x: -47.5, y: 0}
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8bdf741a1d70e410800000000000000
+      internalID: 1504339826508290956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Title_1
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 772
+        width: 366
+        height: 80
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed1cf608ebe0f5dc0800000000000000
+      internalID: -3648180961785429538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Title_2
+      rect:
+        serializedVersion: 2
+        x: 439
+        y: 753
+        width: 310
+        height: 80
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03f1aae6b86339260800000000000000
+      internalID: 7103081009778401072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Title_3
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 871
+        width: 245
+        height: 80
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8da1fb5c3d630dc40800000000000000
+      internalID: 5534984225221974744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Title_9
+      rect:
+        serializedVersion: 2
+        x: 749
+        y: 505
+        width: 78
+        height: 87
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: 0, y: -275}
+        - {x: 47.5, y: 0}
+        - {x: 0, y: 275}
+        - {x: -47.5, y: 0}
+      physicsShape:
+      - - {x: 0, y: -275}
+        - {x: 47.5, y: 0}
+        - {x: 0, y: 275}
+        - {x: -47.5, y: 0}
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd1b9984f9febbf499844f05b2827346
+      internalID: -551092950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Title_16
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 609
+        width: 87
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline:
+      - - {x: 0, y: -275}
+        - {x: 47.5, y: 0}
+        - {x: 0, y: 275}
+        - {x: -47.5, y: 0}
+      physicsShape:
+      - - {x: 0, y: -275}
+        - {x: 47.5, y: 0}
+        - {x: 0, y: 275}
+        - {x: -47.5, y: 0}
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44b00ee04fc55aa4e866a93eb0368abf
+      internalID: -1474526531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Title_4
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 613
+        width: 91
+        height: 91
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 555d02878d2496d4d8bfc9a8cccbd194
+      internalID: -462522668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Title_5
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 614
+        width: 94
+        height: 109
+      alignment: 9
+      pivot: {x: 0.59474796, y: 0.5185547}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a74fc6bf98471847960d1734c566032
+      internalID: 260772326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Title_6
+      rect:
+        serializedVersion: 2
+        x: 283
+        y: 614
+        width: 85
+        height: 111
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 49c6402799ce29846a4ddd8c5876ba6e
+      internalID: -545241130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Title_7
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 614
+        width: 103
+        height: 111
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6edd0a341eaef5d4bb45f691e4414886
+      internalID: 332490646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Title_8
+      rect:
+        serializedVersion: 2
+        x: 475
+        y: 614
+        width: 111
+        height: 111
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fbdb8ef7a1671b5498afe9d2eeeb38ca
+      internalID: 1424516482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Title_17
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 613
+        width: 111
+        height: 111
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 701316bcc0c6f5d498cb18735e35297f
+      internalID: 739872159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Title_18
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 499
+        width: 111
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab7ac6b6c56045e4b9a2aec50306fe3a
+      internalID: -1536426023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Title_19
+      rect:
+        serializedVersion: 2
+        x: 251
+        y: 501
+        width: 119
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9bba2b11e0a262b4a8c8266d56b9a1c5
+      internalID: 1327827268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Title_20
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 500
+        width: 99
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74b3779a5ff628540b82613cc253e749
+      internalID: -476938942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Title_21
+      rect:
+        serializedVersion: 2
+        x: 604
+        y: 499
+        width: 88
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d68292b533a841a418e000acee5e56eb
+      internalID: 1991210425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Title_22
+      rect:
+        serializedVersion: 2
+        x: 499
+        y: 501
+        width: 105
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8aaa29d72304db847bf72c793cbe2f9e
+      internalID: -330873534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Title_23
+      rect:
+        serializedVersion: 2
+        x: 752
+        y: 613
+        width: 82
+        height: 84
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08ef845a4333ff34590933796a7b5ea0
+      internalID: -378031141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Title_24
+      rect:
+        serializedVersion: 2
+        x: 829
+        y: 505
+        width: 68
+        height: 87
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd3955da40af10d4498d27ea612fa9f2
+      internalID: 1591021759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Title_25
+      rect:
+        serializedVersion: 2
+        x: 838
+        y: 614
+        width: 74
+        height: 87
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb262431be53ac447b6224ebf9b8719e
+      internalID: 1367361288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Title_26
+      rect:
+        serializedVersion: 2
+        x: 838
+        y: 614
+        width: 74
+        height: 87
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f76825e79e5e28d469b1a4203dc354f9
+      internalID: -1332573401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Title_10
+      rect:
+        serializedVersion: 2
+        x: 916
+        y: 614
+        width: 80
+        height: 87
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e5f74a1c2b006147b64a53f584ef352
+      internalID: -1997662014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Title_27
+      rect:
+        serializedVersion: 2
+        x: 899
+        y: 505
+        width: 76
+        height: 87
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 17d55229ee64b444ea3682a2ef28437a
+      internalID: -1544695365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Title_28
+      rect:
+        serializedVersion: 2
+        x: 990
+        y: 505
+        width: 66
+        height: 84
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af8b80716445cff4e806619e3abe006c
+      internalID: 1835812929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Title_29
+      rect:
+        serializedVersion: 2
+        x: 999
+        y: 612
+        width: 74
+        height: 84
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ac2bc7b2efe38a4e88b0ffab95c9935
+      internalID: 1217207096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Title_11
+      rect:
+        serializedVersion: 2
+        x: 1185
+        y: 386
+        width: 337
+        height: 78
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c9d160c8ad71e140ad5459ee9a23a62
+      internalID: 1138592830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Title_12
+      rect:
+        serializedVersion: 2
+        x: 1185
+        y: 304
+        width: 336
+        height: 75
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a03825b8b9931b848aadb41eec1821c0
+      internalID: 1153745351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Title_13
+      rect:
+        serializedVersion: 2
+        x: 1185
+        y: 257
+        width: 337
+        height: 40
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0bdf49f9a842cfd4da1044f10ba38c93
+      internalID: -860730589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Title_14
+      rect:
+        serializedVersion: 2
+        x: 1185
+        y: 204
+        width: 337
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73874babc08d2924793b1ef714afe837
+      internalID: 1635872605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Title_15
+      rect:
+        serializedVersion: 2
+        x: 958
+        y: 100
+        width: 347
+        height: 67
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e0c69e0eeb0b61499d95b9135d06704
+      internalID: -1668480720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Title_30
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 223
+        width: 344
+        height: 246
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd9a2d54055a73e45a62f4530abb5453
+      internalID: 1912073786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Title_31
+      rect:
+        serializedVersion: 2
+        x: 753
+        y: 790
+        width: 66
+        height: 139
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7ba3c2aa2cec05499324cc324ac2970
+      internalID: -1788834321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Title_32
+      rect:
+        serializedVersion: 2
+        x: 1333
+        y: 40
+        width: 192
+        height: 132
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9020790026bd07f49945796a79b3d209
+      internalID: 1834792349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Title_33
+      rect:
+        serializedVersion: 2
+        x: 959
+        y: 34
+        width: 347
+        height: 67
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56fe381aad58d0b4f983979000195939
+      internalID: 229116064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Title_34
+      rect:
+        serializedVersion: 2
+        x: 1467
+        y: 776
+        width: 54
+        height: 56
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dfd8f1d3b109158449b3de2c3aefe71e
+      internalID: 349616597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Title_35
+      rect:
+        serializedVersion: 2
+        x: 1411
+        y: 777
+        width: 54
+        height: 56
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab6a09882c16eef4f9c44a07eb53363e
+      internalID: 851978909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Title_36
+      rect:
+        serializedVersion: 2
+        x: 611
+        y: 397
+        width: 73
+        height: 67
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 254c64a152726874b9a6adcc2bd102b5
+      internalID: 1458394698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Title_37
+      rect:
+        serializedVersion: 2
+        x: 613
+        y: 337
+        width: 69
+        height: 51
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e89acde1fade4b549af3b17df680a1e1
+      internalID: -627666029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Title_38
+      rect:
+        serializedVersion: 2
+        x: 696
+        y: 399
+        width: 64
+        height: 65
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9495a58a5708744d9ca80d5c0ba3223
+      internalID: -1490848864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Title_39
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 350
+        width: 101
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c99f82edf10fe9b409cd071a777d2c1f
+      internalID: 1629353836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Title_40
+      rect:
+        serializedVersion: 2
+        x: 851
+        y: 209
+        width: 77
+        height: 77
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 684e26479f4935b48b24dd85daf4c121
+      internalID: 1951759738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Title_41
+      rect:
+        serializedVersion: 2
+        x: 1075
+        y: 611
+        width: 74
+        height: 84
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 391db9e2727e47e49a402a1657a7571b
+      internalID: 955877136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Title_42
+      rect:
+        serializedVersion: 2
+        x: 1067
+        y: 503
+        width: 74
+        height: 84
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6dd7ceb0f4a812847976ef09072eb6bc
+      internalID: -62034510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 6be0c6981f5f1a4499d25430136b846e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":95.0,"y":550.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":3,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Pawlse Title_0: 1504339826508290956
+      Pawlse Title_1: -3648180961785429538
+      Pawlse Title_10: -1997662014
+      Pawlse Title_11: 1138592830
+      Pawlse Title_12: 1153745351
+      Pawlse Title_13: -860730589
+      Pawlse Title_14: 1635872605
+      Pawlse Title_15: -1668480720
+      Pawlse Title_16: -1474526531
+      Pawlse Title_17: 739872159
+      Pawlse Title_18: -1536426023
+      Pawlse Title_19: 1327827268
+      Pawlse Title_2: 7103081009778401072
+      Pawlse Title_20: -476938942
+      Pawlse Title_21: 1991210425
+      Pawlse Title_22: -330873534
+      Pawlse Title_23: -378031141
+      Pawlse Title_24: 1591021759
+      Pawlse Title_25: 1367361288
+      Pawlse Title_26: -1332573401
+      Pawlse Title_27: -1544695365
+      Pawlse Title_28: 1835812929
+      Pawlse Title_29: 1217207096
+      Pawlse Title_3: 5534984225221974744
+      Pawlse Title_30: 1912073786
+      Pawlse Title_31: -1788834321
+      Pawlse Title_32: 1834792349
+      Pawlse Title_33: 229116064
+      Pawlse Title_34: 349616597
+      Pawlse Title_35: 851978909
+      Pawlse Title_36: 1458394698
+      Pawlse Title_37: -627666029
+      Pawlse Title_38: -1490848864
+      Pawlse Title_39: 1629353836
+      Pawlse Title_4: -462522668
+      Pawlse Title_40: 1951759738
+      Pawlse Title_41: 955877136
+      Pawlse Title_42: -62034510
+      Pawlse Title_5: 260772326
+      Pawlse Title_6: -545241130
+      Pawlse Title_7: 332490646
+      Pawlse Title_8: 1424516482
+      Pawlse Title_9: -551092950
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

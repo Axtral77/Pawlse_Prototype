@@ -1,0 +1,393 @@
+fileFormatVersion: 2
+guid: 4b8767f0e805a814a9cc0df3ef7e87fe
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2493287928514523401
+    second: Pawlse Rescue Hero Pixel Asset Sheet_0
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Pawlse Rescue Hero Pixel Asset Sheet_0
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 838
+        width: 477
+        height: 123
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 901b0e53920f99220800000000000000
+      internalID: 2493287928514523401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Rescue Hero Pixel Asset Sheet_6
+      rect:
+        serializedVersion: 2
+        x: 570
+        y: 474
+        width: 95
+        height: 550
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c3d46154fec9c7640b5ccd12b19dbb21
+      internalID: 525647824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Rescue Hero Pixel Asset Sheet_7
+      rect:
+        serializedVersion: 2
+        x: 665
+        y: 474
+        width: 95
+        height: 550
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11ccfa895eba68d4f8a968d89fac689b
+      internalID: 986702738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Rescue Hero Pixel Asset Sheet_8
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 474
+        width: 95
+        height: 550
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30b9000b2e05e914499f89938921b420
+      internalID: 1255388297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Rescue Hero Pixel Asset Sheet_9
+      rect:
+        serializedVersion: 2
+        x: 855
+        y: 474
+        width: 95
+        height: 550
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25879eb60a94f3f40a6befeeef6dd968
+      internalID: 936266692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Rescue Hero Pixel Asset Sheet_10
+      rect:
+        serializedVersion: 2
+        x: 950
+        y: 474
+        width: 95
+        height: 550
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96f31a8ef87bd8742839f6fb382a7fa9
+      internalID: -1754196909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Rescue Hero Pixel Asset Sheet_11
+      rect:
+        serializedVersion: 2
+        x: 1045
+        y: 474
+        width: 95
+        height: 550
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67512500e990ef4489c3b45ba2a06e75
+      internalID: 929165874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Rescue Hero Pixel Asset Sheet_12
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 474
+        width: 95
+        height: 550
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 300437906de43864ab76dbf874b67afd
+      internalID: -1492564964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Rescue Hero Pixel Asset Sheet_13
+      rect:
+        serializedVersion: 2
+        x: 1235
+        y: 474
+        width: 95
+        height: 550
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e94e4d1a69b6ee48823a67754d48c8a
+      internalID: 97943112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Rescue Hero Pixel Asset Sheet_14
+      rect:
+        serializedVersion: 2
+        x: 1330
+        y: 474
+        width: 95
+        height: 550
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: beca3074dec76324ca550cf0e1931d28
+      internalID: 594408096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pawlse Rescue Hero Pixel Asset Sheet_15
+      rect:
+        serializedVersion: 2
+        x: 1425
+        y: 474
+        width: 95
+        height: 550
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61d9da57e1b134b47bc5c4df9f7d6256
+      internalID: -379482062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: d62c15a3ac00c3e4dafcbe711dfadbe4
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":95.0,"y":550.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Pawlse Rescue Hero Pixel Asset Sheet_0: 2493287928514523401
+      Pawlse Rescue Hero Pixel Asset Sheet_1: -1897962784
+      Pawlse Rescue Hero Pixel Asset Sheet_10: -1754196909
+      Pawlse Rescue Hero Pixel Asset Sheet_11: 929165874
+      Pawlse Rescue Hero Pixel Asset Sheet_12: -1492564964
+      Pawlse Rescue Hero Pixel Asset Sheet_13: 97943112
+      Pawlse Rescue Hero Pixel Asset Sheet_14: 594408096
+      Pawlse Rescue Hero Pixel Asset Sheet_15: -379482062
+      Pawlse Rescue Hero Pixel Asset Sheet_2: 1028044140
+      Pawlse Rescue Hero Pixel Asset Sheet_3: 1055208763
+      Pawlse Rescue Hero Pixel Asset Sheet_4: 990466167
+      Pawlse Rescue Hero Pixel Asset Sheet_5: -983305237
+      Pawlse Rescue Hero Pixel Asset Sheet_6: 525647824
+      Pawlse Rescue Hero Pixel Asset Sheet_7: 986702738
+      Pawlse Rescue Hero Pixel Asset Sheet_8: 1255388297
+      Pawlse Rescue Hero Pixel Asset Sheet_9: 936266692
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
