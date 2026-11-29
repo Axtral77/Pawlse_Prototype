@@ -9,6 +9,9 @@ EditorBuildSettings:
     path: Assets/Scenes/TitleScreen.unity
     guid: 99dd09a97c41b4748890374e96ccfdff
   - enabled: 1
+    path: Assets/Scenes/OpeningScene.unity
+    guid: 6f4965593c768dd4eb9608fef2d9fad4
+  - enabled: 1
     path: Assets/Scenes/CharacterSelection.unity
     guid: ef584ea4a0711ce47a93c3f9b1e0f428
   - enabled: 1

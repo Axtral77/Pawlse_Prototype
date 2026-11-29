@@ -7,6 +7,7 @@ public class TreatCounter : MonoBehaviour
     public static TreatCounter Instance;
 
     [SerializeField] private TMP_Text treatText;
+    [SerializeField] private string textFormat = "x {0:D3}";
 
     private int treats = 0;
 
@@ -41,7 +42,7 @@ public class TreatCounter : MonoBehaviour
     {
         if (treatText != null)
         {
-            treatText.text = "Treats: " + treats;
+            treatText.text = string.Format(textFormat, treats);
         }
     }
 }

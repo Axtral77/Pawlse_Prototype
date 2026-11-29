@@ -4,33 +4,31 @@ using UnityEngine.SceneManagement;
 public class MainMenu : MonoBehaviour
 {
     [Header("Scene Configuration")]
-    [Tooltip("Enter the exact name of the scene to load")]
-    [SerializeField] private string gameSceneName = "GameScreen";
+    [Tooltip("The opening cutscene / intro scene")]
+    [SerializeField] private string nextSceneName = "OpeningScene";
 
     public void OnNewGameClicked()
     {
-        // Fresh start: Clear any previous session flags if needed
-        PlayerPrefs.SetInt("IsLoadingSave", 0);
-        PlayerPrefs.Save();
-
-        SceneManager.LoadScene(gameSceneName);
+        if (LoadingManager.Instance != null)
+        {
+            LoadingManager.Instance.LoadScene(nextSceneName);
+        }
+        else
+        {
+            SceneManager.LoadScene(nextSceneName);
+        }
     }
 
     public void OnLoadGameClicked()
     {
-        // Check if save data exists (example using PlayerPrefs or your save system)
-        if (PlayerPrefs.HasKey("SaveExists"))
+        // Direct jump to game if save file exists
+        if (LoadingManager.Instance != null)
         {
-            Debug.Log("Loading existing save data...");
-            PlayerPrefs.SetInt("IsLoadingSave", 1);
-            PlayerPrefs.Save();
-            SceneManager.LoadScene(gameSceneName);
+            LoadingManager.Instance.LoadScene("GameScreen");
         }
         else
         {
-            Debug.LogWarning("No save data found to load!");
-            // Optional: If no save exists yet during development, load the game anyway:
-            SceneManager.LoadScene(gameSceneName);
+            SceneManager.LoadScene("GameScreen");
         }
     }
 
