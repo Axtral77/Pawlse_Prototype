@@ -1290,8 +1290,9 @@ GameObject:
   - component: {fileID: 562537641}
   - component: {fileID: 562537640}
   - component: {fileID: 562537643}
+  - component: {fileID: 562537644}
   m_Layer: 0
-  m_Name: Male_Character_0
+  m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1346,12 +1347,12 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 2
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -8925514377772482129, guid: 74507059b72a48b46859bd34c970031f, type: 3}
+  m_Sprite: {fileID: 1000000024, guid: a1b2c3d4e5f647189a0b1c2d3e4f5001, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 2, y: 4.6875}
+  m_Size: {x: 4.923077, y: 6.1538463}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -1473,6 +1474,24 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &562537644
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 562537637}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1b2c3d4e5f647189a0b1c2d3e4f7001, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerCharacterLoader
+  spriteRenderer: {fileID: 562537638}
+  animator: {fileID: 562537643}
+  boyDefaultSprite: {fileID: 1000000024, guid: a1b2c3d4e5f647189a0b1c2d3e4f5001, type: 3}
+  boyAnimatorController: {fileID: 9100000, guid: 78cd6e57741f4b04187aeabf542b4b31, type: 2}
+  girlDefaultSprite: {fileID: 2000000024, guid: a1b2c3d4e5f647189a0b1c2d3e4f5002, type: 3}
+  girlAnimatorController: {fileID: 9100000, guid: b1b2c3d4e5f647189a0b1c2d3e4f6010, type: 2}
 --- !u!1 &605383188
 GameObject:
   m_ObjectHideFlags: 0

@@ -457,6 +457,14 @@ public class CharacterSelectionManager : MonoBehaviour
         PlayerPrefs.Save();
 
         Debug.Log($"Character confirmed: {chosenGender}. Loading scene: {nextSceneName}");
-        SceneManager.LoadScene(nextSceneName);
+
+        if (LoadingManager.Instance != null)
+        {
+            LoadingManager.Instance.LoadScene(nextSceneName);
+        }
+        else
+        {
+            SceneManager.LoadScene(nextSceneName);
+        }
     }
 }
