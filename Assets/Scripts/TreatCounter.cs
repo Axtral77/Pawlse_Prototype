@@ -1,4 +1,4 @@
-
+using System;
 using UnityEngine;
 using TMPro;
 
@@ -13,16 +13,30 @@ public class TreatCounter : MonoBehaviour
 
     public int Treats => treats;
 
+    public event Action<int> OnTreatsChanged;
+
     private void Awake()
     {
         Instance = this;
         UpdateTreatText();
+        OnTreatsChanged?.Invoke(treats);
+    }
+
+    public bool HasTreats(int amount = 1)
+    {
+        return treats >= amount;
     }
 
     public void AddTreat(int amount)
     {
+        if (amount <= 0)
+        {
+            return;
+        }
+
         treats += amount;
         UpdateTreatText();
+        OnTreatsChanged?.Invoke(treats);
     }
 
     public bool UseTreat()
@@ -35,6 +49,7 @@ public class TreatCounter : MonoBehaviour
 
         treats--;
         UpdateTreatText();
+        OnTreatsChanged?.Invoke(treats);
         return true;
     }
 

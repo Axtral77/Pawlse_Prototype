@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class DogAggression : MonoBehaviour
@@ -8,6 +7,7 @@ public class DogAggression : MonoBehaviour
     [SerializeField] private GameObject warningIndicator;
 
     private bool playerNearby;
+    private bool encounterControlled;
 
     public bool IsAggressive { get; private set; }
 
@@ -25,7 +25,11 @@ public class DogAggression : MonoBehaviour
             return;
 
         playerNearby = true;
-        SetAggressive(true);
+
+        if (!encounterControlled)
+        {
+            SetAggressive(true);
+        }
     }
 
     private void OnTriggerExit2D(Collider2D other)
@@ -34,7 +38,24 @@ public class DogAggression : MonoBehaviour
             return;
 
         playerNearby = false;
-        SetAggressive(false);
+
+        if (!encounterControlled)
+        {
+            SetAggressive(false);
+        }
+    }
+
+    /// <summary>
+    /// Allows the Animal Encounter system to take over aggression/warning states cleanly.
+    /// </summary>
+    public void SetEncounterControlled(bool controlled)
+    {
+        encounterControlled = controlled;
+    }
+
+    public void SetAggressiveState(bool aggressive)
+    {
+        SetAggressive(aggressive);
     }
 
     private void SetAggressive(bool aggressive)

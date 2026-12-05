@@ -454,6 +454,7 @@ public class CharacterSelectionManager : MonoBehaviour
         string chosenGender = selectedCharacter == CharacterType.Girl ? "Girl" : "Boy";
         PlayerPrefs.SetString("SelectedCharacter", chosenGender);
         PlayerPrefs.SetInt("SelectedCharacterIndex", (int)selectedCharacter);
+        PlayerPrefs.SetInt(MainMenu.SaveExistsKey, 1);
         PlayerPrefs.Save();
 
         Debug.Log($"Character confirmed: {chosenGender}. Loading scene: {nextSceneName}");
