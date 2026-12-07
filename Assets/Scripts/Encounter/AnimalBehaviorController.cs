@@ -2,8 +2,8 @@ using System.Collections;
 using UnityEngine;
 
 /// <summary>
-/// Controls a stray animal's animations, audio vocalizations, and 2D world reactions during an encounter.
-/// Integrates safely with existing DogAggression and Animator controllers.
+/// Controls a stray animal's animations, bounded audio vocalizations, and 2D world reactions during an encounter.
+/// Caps growl duration so long audio clips (e.g. 60s Dog_Growl_Audio) play briefly and stop cleanly once a treat is given.
 /// </summary>
 public class AnimalBehaviorController : MonoBehaviour
 {
@@ -22,17 +22,24 @@ public class AnimalBehaviorController : MonoBehaviour
     [SerializeField] private float maxRetreatFromOrigin = 2.0f;
     [SerializeField] private float reactionMoveDuration = 0.45f;
 
-    [Header("Audio")]
+    [Header("Audio Limits")]
     [SerializeField] private AudioClip defaultVocalizationClip;
+    [SerializeField] [Range(0f, 1f)] private float vocalizationVolume = 0.65f;
+    [SerializeField] [Tooltip("Maximum seconds a growl/hiss clip is allowed to play before fading out.")]
+    private float maxVocalizationDuration = 2.0f;
+    [SerializeField] private float vocalizationFadeOutDuration = 0.35f;
 
     private Vector3 originPosition;
     private Vector3 originScale;
     private Transform playerTransform;
     private Coroutine activeReactionCoroutine;
+    private Coroutine activeAudioCoroutine;
     private bool isRescued;
+    private bool isGrowlingSilenced;
 
     public AnimalReactionType LastReaction { get; private set; } = AnimalReactionType.None;
     public bool IsRescued => isRescued;
+    public bool IsGrowlingSilenced => isGrowlingSilenced;
 
     private void Awake()
     {
@@ -50,6 +57,12 @@ public class AnimalBehaviorController : MonoBehaviour
 
         if (audioSource == null)
             audioSource = GetComponent<AudioSource>();
+
+        if (audioSource != null)
+        {
+            audioSource.playOnAwake = false;
+            audioSource.loop = false;
+        }
     }
 
     public void Configure(
@@ -68,11 +81,19 @@ public class AnimalBehaviorController : MonoBehaviour
         warningIndicator = warning;
         defaultVocalizationClip = vocalization;
         spriteFacesRightByDefault = facesRightByDefault;
+
+        if (audioSource != null)
+        {
+            audioSource.playOnAwake = false;
+            audioSource.loop = false;
+        }
     }
 
     public void BeginEncounter(Transform player, AudioClip overrideVocalization = null)
     {
         playerTransform = player;
+        isGrowlingSilenced = false;
+
         if (overrideVocalization != null)
         {
             defaultVocalizationClip = overrideVocalization;
@@ -84,6 +105,39 @@ public class AnimalBehaviorController : MonoBehaviour
         }
 
         FacePlayer();
+    }
+
+    /// <summary>
+    /// Stops any active growl immediately and prevents further growling once the animal has been given a treat or calmed.
+    /// </summary>
+    public void SilenceGrowlingAfterTreat()
+    {
+        isGrowlingSilenced = true;
+        StopVocalization(0.2f);
+    }
+
+    public void StopVocalization(float fadeDuration = 0.2f)
+    {
+        if (activeAudioCoroutine != null)
+        {
+            StopCoroutine(activeAudioCoroutine);
+            activeAudioCoroutine = null;
+        }
+
+        if (audioSource == null || !audioSource.isPlaying)
+        {
+            return;
+        }
+
+        if (Application.isPlaying && gameObject.activeInHierarchy && fadeDuration > 0.01f)
+        {
+            activeAudioCoroutine = StartCoroutine(FadeOutAndStopAudioRoutine(fadeDuration));
+        }
+        else
+        {
+            audioSource.Stop();
+            audioSource.volume = vocalizationVolume;
+        }
     }
 
     public void PlayReaction(AnimalReactionType reaction)
@@ -103,7 +157,7 @@ public class AnimalBehaviorController : MonoBehaviour
         {
             case AnimalReactionType.GrowlOrHiss:
                 SetAggressiveVisuals(true);
-                PlayVocalization();
+                PlayBoundedVocalization();
                 if (Application.isPlaying && gameObject.activeInHierarchy)
                     activeReactionCoroutine = StartCoroutine(TenseShakeRoutine());
                 break;
@@ -111,7 +165,7 @@ public class AnimalBehaviorController : MonoBehaviour
             case AnimalReactionType.BackAway:
                 SetAggressiveVisuals(true);
                 SetOptionalBool("IsRetreating", true);
-                PlayVocalization();
+                PlayBoundedVocalization();
                 if (Application.isPlaying && gameObject.activeInHierarchy)
                     activeReactionCoroutine = StartCoroutine(MoveRelativeToPlayerRoutine(awayFromPlayer: true, distance: backAwayDistance));
                 break;
@@ -120,17 +174,20 @@ public class AnimalBehaviorController : MonoBehaviour
                 SetOptionalBool("IsRetreating", false);
                 SetOptionalBool("IsCautious", true);
                 SetAggressiveVisuals(false);
+                StopVocalization(0.25f);
                 break;
 
             case AnimalReactionType.ApproachCautiously:
                 SetOptionalBool("IsRetreating", false);
                 SetOptionalBool("IsCautious", true);
                 SetAggressiveVisuals(false);
+                StopVocalization(0.2f);
                 if (Application.isPlaying && gameObject.activeInHierarchy)
                     activeReactionCoroutine = StartCoroutine(MoveRelativeToPlayerRoutine(awayFromPlayer: false, distance: cautiousApproachDistance));
                 break;
 
             case AnimalReactionType.EatTreat:
+                SilenceGrowlingAfterTreat();
                 SetOptionalBool("IsRetreating", false);
                 SetOptionalTrigger("EatTreat");
                 SetAggressiveVisuals(false);
@@ -139,6 +196,7 @@ public class AnimalBehaviorController : MonoBehaviour
                 break;
 
             case AnimalReactionType.Relax:
+                SilenceGrowlingAfterTreat();
                 SetOptionalBool("IsRetreating", false);
                 SetOptionalBool("IsCautious", false);
                 SetOptionalBool("IsRelaxed", true);
@@ -149,6 +207,7 @@ public class AnimalBehaviorController : MonoBehaviour
 
             case AnimalReactionType.RescueAssisted:
                 isRescued = true;
+                SilenceGrowlingAfterTreat();
                 SetOptionalBool("IsRetreating", false);
                 SetOptionalBool("IsRelaxed", true);
                 SetAggressiveVisuals(false);
@@ -190,12 +249,75 @@ public class AnimalBehaviorController : MonoBehaviour
         }
     }
 
-    private void PlayVocalization()
+    private void PlayBoundedVocalization()
     {
-        if (audioSource != null && defaultVocalizationClip != null)
+        if (isGrowlingSilenced || audioSource == null || defaultVocalizationClip == null)
         {
-            audioSource.PlayOneShot(defaultVocalizationClip);
+            return;
         }
+
+        if (activeAudioCoroutine != null)
+        {
+            StopCoroutine(activeAudioCoroutine);
+            activeAudioCoroutine = null;
+        }
+
+        audioSource.Stop();
+        audioSource.clip = defaultVocalizationClip;
+        audioSource.loop = false;
+        audioSource.time = 0f;
+        audioSource.volume = vocalizationVolume;
+        audioSource.Play();
+
+        if (Application.isPlaying && gameObject.activeInHierarchy)
+        {
+            activeAudioCoroutine = StartCoroutine(BoundedVocalizationRoutine());
+        }
+    }
+
+    private IEnumerator BoundedVocalizationRoutine()
+    {
+        float holdTime = Mathf.Max(0.1f, maxVocalizationDuration - vocalizationFadeOutDuration);
+        float elapsed = 0f;
+
+        while (elapsed < holdTime)
+        {
+            if (isGrowlingSilenced || audioSource == null || !audioSource.isPlaying)
+            {
+                break;
+            }
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+
+        yield return FadeOutAndStopAudioRoutine(vocalizationFadeOutDuration);
+    }
+
+    private IEnumerator FadeOutAndStopAudioRoutine(float duration)
+    {
+        if (audioSource == null)
+        {
+            activeAudioCoroutine = null;
+            yield break;
+        }
+
+        float startVolume = audioSource.volume;
+        float elapsed = 0f;
+
+        while (elapsed < duration && audioSource != null && audioSource.isPlaying)
+        {
+            elapsed += Time.deltaTime;
+            audioSource.volume = Mathf.Lerp(startVolume, 0f, elapsed / Mathf.Max(0.01f, duration));
+            yield return null;
+        }
+
+        if (audioSource != null)
+        {
+            audioSource.Stop();
+            audioSource.volume = vocalizationVolume;
+        }
+
+        activeAudioCoroutine = null;
     }
 
     private IEnumerator TenseShakeRoutine()
@@ -228,13 +350,10 @@ public class AnimalBehaviorController : MonoBehaviour
         }
 
         float targetX = startPos.x + (dirSign * distance);
-
-        // Clamp retreat so the animal does not walk off-screen
         float minX = originPosition.x - maxRetreatFromOrigin;
         float maxX = originPosition.x + maxRetreatFromOrigin;
         targetX = Mathf.Clamp(targetX, minX, maxX);
 
-        // Keep a safe minimum gap from the player when approaching cautiously
         if (!awayFromPlayer && playerTransform != null)
         {
             float safeGap = 2.2f;
@@ -264,7 +383,6 @@ public class AnimalBehaviorController : MonoBehaviour
     {
         yield return MoveRelativeToPlayerRoutine(awayFromPlayer: false, distance: cautiousApproachDistance);
 
-        // Subtle head-dip scale pulse to visually convey eating the treat
         Vector3 dippedScale = new Vector3(originScale.x * 1.04f, originScale.y * 0.92f, originScale.z);
         for (int i = 0; i < 2; i++)
         {

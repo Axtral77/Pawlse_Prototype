@@ -63,6 +63,20 @@ public class DogTreatInteraction : MonoBehaviour
 
         if (dogAggression.TryCalmDog())
         {
+            AnimalBehaviorController behavior = GetComponent<AnimalBehaviorController>();
+            if (behavior != null)
+            {
+                behavior.SilenceGrowlingAfterTreat();
+            }
+            else
+            {
+                AudioSource audioSource = GetComponent<AudioSource>();
+                if (audioSource != null && audioSource.isPlaying)
+                {
+                    audioSource.Stop();
+                }
+            }
+
             Debug.Log("You gave the dog a treat. It is calm now!");
         }
     }

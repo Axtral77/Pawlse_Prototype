@@ -55,11 +55,27 @@ public static class AnimalEncounterRuntimeBootstrap
             scaler.matchWidthOrHeight = 0.5f;
         }
 
+        // Scale down the top-right TreatCounter_HUD by ~22% so its pixel scale harmonizes with the dialogue UI
+        Transform treatHud = canvas.transform.Find("TreatCounter_HUD");
+        if (treatHud != null)
+        {
+            RectTransform hudRect = treatHud.GetComponent<RectTransform>();
+            if (hudRect != null)
+            {
+                hudRect.localScale = new Vector3(0.78f, 0.78f, 1f);
+                hudRect.anchoredPosition = new Vector2(-28f, -24f);
+            }
+        }
+
         // 1. Ensure EncounterUIManager exists
         EncounterUIManager uiManager = Object.FindAnyObjectByType<EncounterUIManager>(FindObjectsInactive.Include);
         if (uiManager == null)
         {
-            TMP_FontAsset font = FindSceneFontAsset();
+            TMP_FontAsset font = Resources.Load<TMP_FontAsset>(EncounterUIManager.SharedPixelFontResourcePath);
+            if (font == null)
+            {
+                font = FindSceneFontAsset();
+            }
             uiManager = EncounterUIBuilder.BuildBottomDialogueUI(canvas.transform, font);
         }
 
@@ -115,7 +131,11 @@ public static class AnimalEncounterRuntimeBootstrap
             if (runtimeMiloData == null)
             {
                 runtimeMiloData = ScriptableObject.CreateInstance<AnimalData>();
-                Sprite portrait = sr != null ? sr.sprite : null;
+                Sprite portrait = Resources.Load<Sprite>("UI/Encounter/Portrait_Dog");
+                if (portrait == null && sr != null)
+                {
+                    portrait = sr.sprite;
+                }
                 EncounterContentFactory.PopulateMiloData(runtimeMiloData, portrait, sharedGrowlClip);
             }
 

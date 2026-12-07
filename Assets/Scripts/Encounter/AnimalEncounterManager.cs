@@ -20,8 +20,8 @@ public class AnimalEncounterManager : MonoBehaviour
 
     [Header("Optional Camera Framing")]
     [SerializeField] private CinemachineCamera cinemachineCamera;
-    [SerializeField] private float encounterCameraOrthoOffset = 0.5f;
-    [SerializeField] private float encounterCameraYOffset = -1.1f;
+    [SerializeField] private float encounterCameraOrthoOffset = 0.65f;
+    [SerializeField] private float encounterCameraYOffset = -1.45f;
 
     private enum EncounterPhase
     {
@@ -230,6 +230,12 @@ public class AnimalEncounterManager : MonoBehaviour
             return;
         }
 
+        // If the player gave a treat, stop and silence growling immediately
+        if (activeBehavior != null && lastDecisionResult.consumedTreat)
+        {
+            activeBehavior.SilenceGrowlingAfterTreat();
+        }
+
         // Play animal and optional player reactions
         if (activeBehavior != null && lastDecisionResult.reactionToPlay != AnimalReactionType.None)
         {
@@ -286,6 +292,11 @@ public class AnimalEncounterManager : MonoBehaviour
         if (uiManager != null)
         {
             uiManager.HideAll();
+        }
+
+        if (activeBehavior != null)
+        {
+            activeBehavior.StopVocalization(0.15f);
         }
 
         if (activeTrigger != null)

@@ -15,6 +15,73 @@ public static class AnimalEncounterSetupTool
     private const string MiloAssetPath = EncounterAssetsFolder + "/MiloEncounterData.asset";
     private const string LunaAssetPath = EncounterAssetsFolder + "/LunaEncounterData.asset";
     private const string GameScreenPath = "Assets/Scenes/GameScreen.unity";
+    private const string PixelFontsFolder = "Assets/Resources/Fonts";
+    private const string PixelFontAssetPath = PixelFontsFolder + "/PixelFont SDF.asset";
+
+    [MenuItem("Tools/Pawlse/Create Crisp Pixel TMP Font (From Resources/Fonts)")]
+    public static void CreateCrispPixelTmpFontFromTtf()
+    {
+        EnsureFolderExists("Assets/Resources");
+        EnsureFolderExists(PixelFontsFolder);
+
+        string[] fontGuids = AssetDatabase.FindAssets("t:Font", new[] { PixelFontsFolder });
+        if (fontGuids == null || fontGuids.Length == 0)
+        {
+            EditorUtility.DisplayDialog(
+                "No Pixel Font Found",
+                "Drop any pixel-art .ttf or .otf font (e.g. PressStart2P.ttf, PixelOperator.ttf, or VT323.ttf) into:\n\nAssets/Resources/Fonts/\n\nThen run this menu item again to generate a crisp Point-filtered PixelFont SDF.asset automatically!",
+                "OK");
+            return;
+        }
+
+        string fontPath = AssetDatabase.GUIDToAssetPath(fontGuids[0]);
+        Font sourceFont = AssetDatabase.LoadAssetAtPath<Font>(fontPath);
+        if (sourceFont == null)
+        {
+            Debug.LogError($"[AnimalEncounterSetupTool] Failed to load Font at {fontPath}");
+            return;
+        }
+
+        TMP_FontAsset fontAsset = TMP_FontAsset.CreateFontAsset(
+            sourceFont,
+            32,
+            2,
+            UnityEngine.TextCore.LowLevel.GlyphRenderMode.RASTER_HINTED,
+            512,
+            512);
+
+        if (fontAsset == null)
+        {
+            Debug.LogError("[AnimalEncounterSetupTool] Failed to generate TMP_FontAsset.");
+            return;
+        }
+
+        if (fontAsset.atlasTexture != null)
+        {
+            fontAsset.atlasTexture.filterMode = FilterMode.Point;
+        }
+
+        if (AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(PixelFontAssetPath) != null)
+        {
+            AssetDatabase.DeleteAsset(PixelFontAssetPath);
+        }
+
+        AssetDatabase.CreateAsset(fontAsset, PixelFontAssetPath);
+        if (fontAsset.atlasTexture != null)
+        {
+            fontAsset.atlasTexture.name = "PixelFont Atlas";
+            AssetDatabase.AddObjectToAsset(fontAsset.atlasTexture, fontAsset);
+        }
+        if (fontAsset.material != null)
+        {
+            fontAsset.material.name = "PixelFont Material";
+            AssetDatabase.AddObjectToAsset(fontAsset.material, fontAsset);
+        }
+
+        AssetDatabase.SaveAssets();
+        AssetDatabase.Refresh();
+        Debug.Log($"[AnimalEncounterSetupTool] Created crisp Point-filtered pixel TMP font at {PixelFontAssetPath} from {fontPath}. Re-run 'Tools > Pawlse > Setup Animal Encounter System' (or press Play) to apply it everywhere!");
+    }
 
     [MenuItem("Tools/Pawlse/Setup Animal Encounter System")]
     public static void SetupEncounterSystemInGameScreen()
@@ -51,9 +118,26 @@ public static class AnimalEncounterSetupTool
             scaler.matchWidthOrHeight = 0.5f;
         }
 
-        // Load UI sprites & font
+        // Scale down the top-right TreatCounter_HUD by ~22% so its pixel scale matches the encounter UI
+        Transform treatHud = canvas.transform.Find("TreatCounter_HUD");
+        if (treatHud != null)
+        {
+            RectTransform hudRect = treatHud.GetComponent<RectTransform>();
+            if (hudRect != null)
+            {
+                hudRect.localScale = new Vector3(0.78f, 0.78f, 1f);
+                hudRect.anchoredPosition = new Vector2(-28f, -24f);
+            }
+        }
+
+        // Load shared pixel TMP font if available in Assets/Resources/Fonts/PixelFont SDF.asset, else fallback
         TMP_FontAsset fontAsset = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(
-            "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset");
+            "Assets/Resources/Fonts/PixelFont SDF.asset");
+        if (fontAsset == null)
+        {
+            fontAsset = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(
+                "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset");
+        }
         Sprite goldBtnSprite = AssetDatabase.LoadAssetAtPath<Sprite>(
             "Assets/UI/CharacterSelection/Btn_Gold_Blank.png");
         Sprite brownBtnSprite = AssetDatabase.LoadAssetAtPath<Sprite>(
@@ -187,9 +271,13 @@ public static class AnimalEncounterSetupTool
             AssetDatabase.CreateAsset(data, MiloAssetPath);
         }
 
-        UnityEngine.Object[] dialogueSprites = AssetDatabase.LoadAllAssetsAtPath(
-            "Assets/UI/DIalogue/Gemini_Generated_Image_2ku7wz2ku7wz2ku7-removebg-preview.png");
-        Sprite dogPortrait = FindSubSprite(dialogueSprites, "Gemini_Generated_Image_2ku7wz2ku7wz2ku7-removebg-preview_10");
+        Sprite dogPortrait = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/UI/Encounter/Portrait_Dog.png");
+        if (dogPortrait == null)
+        {
+            UnityEngine.Object[] dialogueSprites = AssetDatabase.LoadAllAssetsAtPath(
+                "Assets/UI/DIalogue/Gemini_Generated_Image_2ku7wz2ku7wz2ku7-removebg-preview.png");
+            dogPortrait = FindSubSprite(dialogueSprites, "Gemini_Generated_Image_2ku7wz2ku7wz2ku7-removebg-preview_10");
+        }
         AudioClip growlClip = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/NPC/Dog_Growl_Audio.mp3");
 
         EncounterContentFactory.PopulateMiloData(data, dogPortrait, growlClip);
