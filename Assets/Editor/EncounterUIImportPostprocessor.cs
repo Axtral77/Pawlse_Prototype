@@ -28,6 +28,20 @@ public class EncounterUIImportPostprocessor : AssetPostprocessor
             return;
         }
 
+        if (assetPath.Contains("Shelter_Exterior") || assetPath.Contains("Shelter_Interior"))
+        {
+            TextureImporter shelterImporter = (TextureImporter)assetImporter;
+            shelterImporter.textureType = TextureImporterType.Sprite;
+            shelterImporter.spriteImportMode = SpriteImportMode.Single;
+            shelterImporter.spritePixelsPerUnit = 26f; // Matches Boy/Girl Player character sprite PPU
+            shelterImporter.filterMode = FilterMode.Point;
+            shelterImporter.textureCompression = TextureImporterCompression.Uncompressed;
+            shelterImporter.maxTextureSize = 2048;
+            shelterImporter.mipmapEnabled = false;
+            shelterImporter.alphaIsTransparency = true;
+            return;
+        }
+
         if (assetPath.EndsWith("Rescue_Transition_Sheet.png"))
         {
             TextureImporter rescueImporter = (TextureImporter)assetImporter;

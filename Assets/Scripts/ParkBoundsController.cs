@@ -169,6 +169,43 @@ public class ParkBoundsController : MonoBehaviour
 
         // 6. Configure CinemachineConfiner2D to confine the un-rotated 2D camera cleanly inside Park_Wide_BG
         SetupCinemachineConfiner();
+
+        // 7. Wire far-right park exit to ShelterExterior & return spawn point
+        SetupParkToShelterExit();
+    }
+
+    private void SetupParkToShelterExit()
+    {
+        // Far-right exit trigger leading to ShelterExterior
+        Transform existingExit = transform.Find("ParkToShelterExit");
+        GameObject exitGo = existingExit != null ? existingExit.gameObject : new GameObject("ParkToShelterExit");
+        exitGo.transform.SetParent(transform, false);
+        exitGo.transform.position = new Vector3(maxX - 2.4f, walkingPathSurfaceY + 2.4f, 0f);
+        exitGo.transform.rotation = Quaternion.identity;
+        exitGo.transform.localScale = Vector3.one;
+
+        BoxCollider2D exitBox = exitGo.GetComponent<BoxCollider2D>();
+        if (exitBox == null) exitBox = exitGo.AddComponent<BoxCollider2D>();
+        exitBox.isTrigger = true;
+        exitBox.size = new Vector2(3.6f, 5.4f);
+
+        ShelterDoorTrigger doorTrigger = exitGo.GetComponent<ShelterDoorTrigger>();
+        if (doorTrigger == null) doorTrigger = exitGo.AddComponent<ShelterDoorTrigger>();
+        doorTrigger.Configure(
+            sceneName: "ShelterExterior",
+            spawnId: "FromPark",
+            prompt: "[E] Animal Shelter  >",
+            localPromptOffset: new Vector3(0f, 3.1f, 0f),
+            autoTriggerOnWalkIn: false);
+
+        // Return spawn point when player steps back from ShelterExterior to GameScreen
+        Transform existingSpawn = transform.Find("Spawn_FromShelterExterior");
+        GameObject spawnGo = existingSpawn != null ? existingSpawn.gameObject : new GameObject("Spawn_FromShelterExterior");
+        spawnGo.transform.SetParent(transform, false);
+        spawnGo.transform.position = new Vector3(maxX - 4.5f, walkingPathSurfaceY + 2.0f, 0f);
+        SceneSpawnPoint spawnPoint = spawnGo.GetComponent<SceneSpawnPoint>();
+        if (spawnPoint == null) spawnPoint = spawnGo.AddComponent<SceneSpawnPoint>();
+        spawnPoint.Configure("FromShelterExterior", shouldFaceRight: false);
     }
 
     private void ResetCameraAndCinemachine2D()
