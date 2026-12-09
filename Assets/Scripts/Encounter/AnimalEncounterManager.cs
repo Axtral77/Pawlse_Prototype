@@ -17,6 +17,7 @@ public class AnimalEncounterManager : MonoBehaviour
     [SerializeField] private TrustManager trustManager;
     [SerializeField] private RescueCompletionManager completionManager;
     [SerializeField] private TreatCounter treatCounter;
+    [SerializeField] private RescueCutsceneController cutsceneController;
 
     [Header("Optional Camera Framing")]
     [SerializeField] private CinemachineCamera cinemachineCamera;
@@ -28,7 +29,8 @@ public class AnimalEncounterManager : MonoBehaviour
         Idle,
         AwaitingChoice,
         ShowingFeedback,
-        ShowingCompletion
+        ShowingCompletion,
+        PlayingRescueCutscene
     }
 
     private EncounterPhase currentPhase = EncounterPhase.Idle;
@@ -131,6 +133,9 @@ public class AnimalEncounterManager : MonoBehaviour
 
         if (cinemachineCamera == null)
             cinemachineCamera = FindAnyObjectByType<CinemachineCamera>();
+
+        if (cutsceneController == null)
+            cutsceneController = GetComponent<RescueCutsceneController>() ?? FindAnyObjectByType<RescueCutsceneController>();
     }
 
     public bool StartEncounter(
@@ -288,15 +293,17 @@ public class AnimalEncounterManager : MonoBehaviour
         }
 
         AnimalData completedAnimal = activeAnimalData;
+        AnimalBehaviorController completedBehavior = activeBehavior;
+        PlayerMovement completedPlayer = activePlayer;
 
         if (uiManager != null)
         {
             uiManager.HideAll();
         }
 
-        if (activeBehavior != null)
+        if (completedBehavior != null)
         {
-            activeBehavior.StopVocalization(0.15f);
+            completedBehavior.StopVocalization(0.15f);
         }
 
         if (activeTrigger != null)
@@ -304,15 +311,33 @@ public class AnimalEncounterManager : MonoBehaviour
             activeTrigger.MarkCompleted();
         }
 
+        EnsureDependencies();
+
+        // Play the Rescue Transition cutscene (Success Hearts -> Van drives in -> Volunteer assists -> Van leaves)
+        if (Application.isPlaying && cutsceneController != null && completedBehavior != null)
+        {
+            currentPhase = EncounterPhase.PlayingRescueCutscene;
+            cutsceneController.PlayRescueCutscene(
+                completedBehavior.gameObject,
+                completedPlayer,
+                () => FinalizeEncounterCleanup(completedAnimal, completedPlayer));
+            return;
+        }
+
+        FinalizeEncounterCleanup(completedAnimal, completedPlayer);
+    }
+
+    private void FinalizeEncounterCleanup(AnimalData completedAnimal, PlayerMovement completedPlayer)
+    {
         RestoreCamera();
 
         if (completionManager != null)
         {
-            completionManager.ResumeGameplay(activePlayer);
+            completionManager.ResumeGameplay(completedPlayer);
         }
-        else if (activePlayer != null)
+        else if (completedPlayer != null)
         {
-            activePlayer.SetMovementEnabled(true);
+            completedPlayer.SetMovementEnabled(true);
         }
 
         activeTrigger = null;
@@ -387,15 +412,35 @@ public class AnimalEncounterManager : MonoBehaviour
         }
 
         Vector3 midpoint = (activePlayer.transform.position + activeBehavior.transform.position) * 0.5f;
-        cameraFocusAnchor.transform.position = new Vector3(midpoint.x, midpoint.y + encounterCameraYOffset, 0f);
+        float targetOrtho = previousCameraOrthoSize + encounterCameraOrthoOffset;
+        Vector3 desiredFocus = new Vector3(midpoint.x, midpoint.y + encounterCameraYOffset, 0f);
+
+        // Clamp encounter camera focus so the viewport never pans past the bottom edge of the extended grass foreground
+        ParkBoundsController parkBounds = FindAnyObjectByType<ParkBoundsController>();
+        if (parkBounds != null)
+        {
+            Camera mainCam = Camera.main;
+            float aspect = mainCam != null ? mainCam.aspect : (16f / 9f);
+            desiredFocus = parkBounds.ClampCameraPosition(desiredFocus, targetOrtho, aspect);
+        }
+
+        cameraFocusAnchor.transform.position = desiredFocus;
 
         var target = cinemachineCamera.Target;
         target.TrackingTarget = cameraFocusAnchor.transform;
         cinemachineCamera.Target = target;
 
         var lens = cinemachineCamera.Lens;
-        lens.OrthographicSize = previousCameraOrthoSize + encounterCameraOrthoOffset;
+        lens.ModeOverride = LensSettings.OverrideModes.Orthographic;
+        lens.OrthographicSize = targetOrtho;
+        lens.Dutch = 0f;
         cinemachineCamera.Lens = lens;
+
+        CinemachineConfiner2D confiner = cinemachineCamera.GetComponent<CinemachineConfiner2D>();
+        if (confiner != null)
+        {
+            confiner.InvalidateLensCache();
+        }
 
         cameraModified = true;
     }
@@ -414,8 +459,16 @@ public class AnimalEncounterManager : MonoBehaviour
         cinemachineCamera.Target = target;
 
         var lens = cinemachineCamera.Lens;
+        lens.ModeOverride = LensSettings.OverrideModes.Orthographic;
         lens.OrthographicSize = previousCameraOrthoSize;
+        lens.Dutch = 0f;
         cinemachineCamera.Lens = lens;
+
+        CinemachineConfiner2D confiner = cinemachineCamera.GetComponent<CinemachineConfiner2D>();
+        if (confiner != null)
+        {
+            confiner.InvalidateLensCache();
+        }
 
         cameraModified = false;
     }

@@ -44,11 +44,11 @@ public static class AnimalEncounterSetupTool
 
         TMP_FontAsset fontAsset = TMP_FontAsset.CreateFontAsset(
             sourceFont,
-            32,
-            2,
+            48,
+            4,
             UnityEngine.TextCore.LowLevel.GlyphRenderMode.RASTER_HINTED,
-            512,
-            512);
+            1024,
+            1024);
 
         if (fontAsset == null)
         {
@@ -83,6 +83,62 @@ public static class AnimalEncounterSetupTool
         Debug.Log($"[AnimalEncounterSetupTool] Created crisp Point-filtered pixel TMP font at {PixelFontAssetPath} from {fontPath}. Re-run 'Tools > Pawlse > Setup Animal Encounter System' (or press Play) to apply it everywhere!");
     }
 
+    [MenuItem("Tools/Pawlse/Setup Wide Park Background & Bounds")]
+    public static void SetupWideParkBackgroundAndBounds()
+    {
+        if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+        {
+            return;
+        }
+
+        var scene = EditorSceneManager.OpenScene(GameScreenPath, OpenSceneMode.Single);
+        ApplyWideParkSetupInOpenScene();
+        EditorSceneManager.MarkSceneDirty(scene);
+        EditorSceneManager.SaveScene(scene);
+        Debug.Log("[AnimalEncounterSetupTool] Park_Wide_BG, ground collider, boundary walls, CinemachineConfiner2D, and #1E331A camera fallback saved to GameScreen.unity.");
+    }
+
+    private static void ApplyWideParkSetupInOpenScene()
+    {
+        // Enforce crisp pixel-art import settings on Park_Wide_BG.png
+        string[] parkPaths = new[]
+        {
+            "Assets/Character/Park_Wide_BG.png",
+            "Assets/Resources/Environment/Park_Wide_BG.png"
+        };
+        foreach (string p in parkPaths)
+        {
+            TextureImporter ti = AssetImporter.GetAtPath(p) as TextureImporter;
+            if (ti != null)
+            {
+                bool changed = ti.textureType != TextureImporterType.Sprite ||
+                               ti.spriteImportMode != SpriteImportMode.Single ||
+                               ti.filterMode != FilterMode.Point ||
+                               ti.textureCompression != TextureImporterCompression.Uncompressed ||
+                               !Mathf.Approximately(ti.spritePixelsPerUnit, 16f);
+                if (changed)
+                {
+                    ti.textureType = TextureImporterType.Sprite;
+                    ti.spriteImportMode = SpriteImportMode.Single;
+                    ti.filterMode = FilterMode.Point;
+                    ti.textureCompression = TextureImporterCompression.Uncompressed;
+                    ti.spritePixelsPerUnit = 16f;
+                    ti.maxTextureSize = 2048;
+                    ti.mipmapEnabled = false;
+                    ti.SaveAndReimport();
+                }
+            }
+        }
+
+        Sprite parkSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Character/Park_Wide_BG.png");
+        if (parkSprite == null)
+        {
+            parkSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/Environment/Park_Wide_BG.png");
+        }
+
+        ParkBoundsController.EnsureWideParkSetup(parkSprite);
+    }
+
     [MenuItem("Tools/Pawlse/Setup Animal Encounter System")]
     public static void SetupEncounterSystemInGameScreen()
     {
@@ -102,6 +158,9 @@ public static class AnimalEncounterSetupTool
 
         var scene = EditorSceneManager.OpenScene(GameScreenPath, OpenSceneMode.Single);
 
+        // 0. Ensure Park_Wide_BG, full-width ground, boundary walls, Cinemachine confiner & #1E331A camera fallback
+        ApplyWideParkSetupInOpenScene();
+
         Canvas canvas = UnityEngine.Object.FindAnyObjectByType<Canvas>();
         if (canvas == null)
         {
@@ -109,6 +168,7 @@ public static class AnimalEncounterSetupTool
             return;
         }
 
+        canvas.pixelPerfect = true;
         CanvasScaler scaler = canvas.GetComponent<CanvasScaler>();
         if (scaler != null)
         {
@@ -118,15 +178,32 @@ public static class AnimalEncounterSetupTool
             scaler.matchWidthOrHeight = 0.5f;
         }
 
-        // Scale down the top-right TreatCounter_HUD by ~22% so its pixel scale matches the encounter UI
+        // Size down the top-right TreatCounter_HUD by ~22% using integer sizeDelta (keeping localScale = (1,1,1) for crisp text)
         Transform treatHud = canvas.transform.Find("TreatCounter_HUD");
         if (treatHud != null)
         {
             RectTransform hudRect = treatHud.GetComponent<RectTransform>();
             if (hudRect != null)
             {
-                hudRect.localScale = new Vector3(0.78f, 0.78f, 1f);
+                hudRect.localScale = Vector3.one;
+                hudRect.sizeDelta = new Vector2(294f, 116f);
                 hudRect.anchoredPosition = new Vector2(-28f, -24f);
+            }
+            Transform countTf = treatHud.Find("TreatCountText");
+            if (countTf != null)
+            {
+                RectTransform countRect = countTf.GetComponent<RectTransform>();
+                if (countRect != null)
+                {
+                    countRect.localScale = Vector3.one;
+                    countRect.anchoredPosition = new Vector2(52f, 2f);
+                    countRect.sizeDelta = new Vector2(150f, 48f);
+                }
+                TMP_Text countTxt = countTf.GetComponent<TMP_Text>();
+                if (countTxt != null)
+                {
+                    countTxt.fontSize = 36;
+                }
             }
         }
 
@@ -166,6 +243,7 @@ public static class AnimalEncounterSetupTool
         RescueDecisionManager decisionManager = GetOrAddComponent<RescueDecisionManager>(systemGo);
         TrustManager trustManager = GetOrAddComponent<TrustManager>(systemGo);
         RescueCompletionManager completionManager = GetOrAddComponent<RescueCompletionManager>(systemGo);
+        RescueCutsceneController cutsceneController = GetOrAddComponent<RescueCutsceneController>(systemGo);
         AnimalEncounterManager encounterManager = GetOrAddComponent<AnimalEncounterManager>(systemGo);
 
         TreatCounter treatCounter = UnityEngine.Object.FindAnyObjectByType<TreatCounter>();
@@ -177,6 +255,7 @@ public static class AnimalEncounterSetupTool
         managerSO.FindProperty("trustManager").objectReferenceValue = trustManager;
         managerSO.FindProperty("completionManager").objectReferenceValue = completionManager;
         managerSO.FindProperty("treatCounter").objectReferenceValue = treatCounter;
+        managerSO.FindProperty("cutsceneController").objectReferenceValue = cutsceneController;
         managerSO.FindProperty("cinemachineCamera").objectReferenceValue = cmCam;
         managerSO.ApplyModifiedPropertiesWithoutUndo();
 

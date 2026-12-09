@@ -39,15 +39,20 @@ public static class AnimalEncounterRuntimeBootstrap
             return;
         }
 
+        // Ensure wide extended-foreground park background, ground collider, boundary walls,
+        // Cinemachine confiner, and #1E331A camera fallback color are active immediately on Play
+        ParkBoundsController.EnsureWideParkSetup();
+
         Canvas canvas = Object.FindAnyObjectByType<Canvas>();
         if (canvas == null)
         {
             return;
         }
 
-        // Ensure CanvasScaler is responsive so the bottom dialogue box fits cleanly
+        // Ensure Canvas uses Pixel Perfect + ScaleWithScreenSize (1920x1080, Match=0.5) for crisp text
+        canvas.pixelPerfect = true;
         CanvasScaler scaler = canvas.GetComponent<CanvasScaler>();
-        if (scaler != null && scaler.uiScaleMode == CanvasScaler.ScaleMode.ConstantPixelSize)
+        if (scaler != null)
         {
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920f, 1080f);
@@ -55,15 +60,32 @@ public static class AnimalEncounterRuntimeBootstrap
             scaler.matchWidthOrHeight = 0.5f;
         }
 
-        // Scale down the top-right TreatCounter_HUD by ~22% so its pixel scale harmonizes with the dialogue UI
+        // Size down the top-right TreatCounter_HUD by ~22% using integer sizeDelta (keeping localScale = (1,1,1) for crisp text)
         Transform treatHud = canvas.transform.Find("TreatCounter_HUD");
         if (treatHud != null)
         {
             RectTransform hudRect = treatHud.GetComponent<RectTransform>();
             if (hudRect != null)
             {
-                hudRect.localScale = new Vector3(0.78f, 0.78f, 1f);
+                hudRect.localScale = Vector3.one;
+                hudRect.sizeDelta = new Vector2(294f, 116f);
                 hudRect.anchoredPosition = new Vector2(-28f, -24f);
+            }
+            Transform countTf = treatHud.Find("TreatCountText");
+            if (countTf != null)
+            {
+                RectTransform countRect = countTf.GetComponent<RectTransform>();
+                if (countRect != null)
+                {
+                    countRect.localScale = Vector3.one;
+                    countRect.anchoredPosition = new Vector2(52f, 2f);
+                    countRect.sizeDelta = new Vector2(150f, 48f);
+                }
+                TMP_Text countTxt = countTf.GetComponent<TMP_Text>();
+                if (countTxt != null)
+                {
+                    countTxt.fontSize = 36;
+                }
             }
         }
 
@@ -87,6 +109,7 @@ public static class AnimalEncounterRuntimeBootstrap
             RescueDecisionManager decision = systemGo.AddComponent<RescueDecisionManager>();
             TrustManager trust = systemGo.AddComponent<TrustManager>();
             RescueCompletionManager completion = systemGo.AddComponent<RescueCompletionManager>();
+            systemGo.AddComponent<RescueCutsceneController>();
             encounterManager = systemGo.AddComponent<AnimalEncounterManager>();
 
             TreatCounter treatCounter = TreatCounter.Instance != null

@@ -660,7 +660,8 @@ public class EncounterUIManager : MonoBehaviour
 
         if (trustStateLabelText != null)
         {
-            trustStateLabelText.text = $"COMFORT: {TrustManager.GetDisplayLabel(state)}";
+            trustStateLabelText.text = TrustManager.GetDisplayLabel(state);
+            trustStateLabelText.color = targetColor;
         }
 
         if (trustHeartImages != null && trustHeartImages.Length > 0)

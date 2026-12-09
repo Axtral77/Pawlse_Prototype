@@ -4,14 +4,12 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// Builds the cozy 16-bit pixel-art bottom Encounter Dialogue Box:
-/// - Compact height (1320 x 356) so both player and stray animal stay fully visible above it
-/// - De-cluttered: no duplicate MILO header, no duplicate treat counter, no tiny cramped disclaimer
-/// - Centered Animal Status sidebar (Milo primary focus) + subtle vertical divider + generous padding
-/// - Compact Boy/Girl portrait badge neatly inside the top-left "You" speaker tab
-/// - Dynamic status banner with Preserve Aspect icon
-/// - High-contrast [A]/[B]/[C] choice buttons with key badges, wood borders, gold hover & hand cursor
-/// - Shared pixel-art TMP Font Asset support with crisp dark drop-shadow underlay
+/// Builds a crisp, non-overlapping bottom-anchored Animal Encounter dialogue UI:
+/// - Left Animal Status Card driven by VerticalLayoutGroup + explicit LayoutElement heights (zero overlap)
+/// - Spacious Right Dialogue Panel with larger prompt (26pt) & choice labels (22pt), generous padding,
+///   and behavior cue cleanly moved to the top-right header row
+/// - Crisp typography: Canvas.pixelPerfect = true, whole-number font sizes, integer RectTransforms,
+///   (1,1,1) text localScale, and tight non-blurry drop shadow underlay
 /// </summary>
 public static class EncounterUIBuilder
 {
@@ -31,18 +29,22 @@ public static class EncounterUIBuilder
         }
 
         Material mat = new Material(fontAsset.material);
-        mat.name = fontAsset.name + " - Crisp Pixel DropShadow";
+        mat.name = fontAsset.name + " - Crisp DropShadow";
         mat.EnableKeyword("UNDERLAY_ON");
+        if (mat.HasProperty("_FaceDilate"))
+            mat.SetFloat("_FaceDilate", 0f);
+        if (mat.HasProperty("_OutlineSoftness"))
+            mat.SetFloat("_OutlineSoftness", 0f);
         if (mat.HasProperty("_UnderlayColor"))
-            mat.SetColor("_UnderlayColor", new Color(0.05f, 0.02f, 0.01f, 0.90f));
+            mat.SetColor("_UnderlayColor", new Color(0.04f, 0.02f, 0.01f, 0.85f));
         if (mat.HasProperty("_UnderlayOffsetX"))
-            mat.SetFloat("_UnderlayOffsetX", 0.65f);
+            mat.SetFloat("_UnderlayOffsetX", 0.5f);
         if (mat.HasProperty("_UnderlayOffsetY"))
-            mat.SetFloat("_UnderlayOffsetY", -0.80f);
+            mat.SetFloat("_UnderlayOffsetY", -0.5f);
         if (mat.HasProperty("_UnderlayDilate"))
-            mat.SetFloat("_UnderlayDilate", 0.08f);
+            mat.SetFloat("_UnderlayDilate", 0f);
         if (mat.HasProperty("_UnderlaySoftness"))
-            mat.SetFloat("_UnderlaySoftness", 0.0f); // Zero softness for crisp 16-bit readability
+            mat.SetFloat("_UnderlaySoftness", 0f);
 
         cachedShadowMaterials[fontAsset] = mat;
         return mat;
@@ -71,6 +73,23 @@ public static class EncounterUIBuilder
             return null;
         }
 
+        // Ensure Canvas & CanvasScaler are configured for crisp 1920x1080 rendering
+        Canvas parentCanvas = canvasTransform.GetComponent<Canvas>();
+        if (parentCanvas != null)
+        {
+            parentCanvas.pixelPerfect = true;
+        }
+
+        CanvasScaler scaler = canvasTransform.GetComponent<CanvasScaler>();
+        if (scaler != null)
+        {
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1920f, 1080f);
+            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
+            scaler.matchWidthOrHeight = 0.5f;
+        }
+
+        // Remove any previous instance so we never duplicate UI
         Transform existing = canvasTransform.Find("AnimalEncounterUI");
         if (existing != null)
         {
@@ -99,39 +118,46 @@ public static class EncounterUIBuilder
         Sprite fillSprite = whiteFillSprite != null ? whiteFillSprite : GetRuntimeWhiteSprite();
 
         // Cozy 16-bit color hierarchy
-        Color darkEspressoBg = new Color(0.20f, 0.12f, 0.10f, 0.98f);
-        Color innerSubPanelBg = new Color(0.15f, 0.09f, 0.07f, 0.92f);
+        Color darkEspressoBg = new Color(0.20f, 0.12f, 0.10f, 0.99f);
+        Color innerSubPanelBg = new Color(0.15f, 0.09f, 0.07f, 0.94f);
         Color tanWoodBorder = new Color(0.82f, 0.65f, 0.45f, 1f);
-        Color dividerLineColor = new Color(0.84f, 0.67f, 0.47f, 0.35f);
+        Color dividerLineColor = new Color(0.84f, 0.67f, 0.47f, 0.38f);
         Color creamWhiteText = new Color(1.00f, 0.97f, 0.92f, 1f);
-        Color mutedTanText = new Color(0.84f, 0.73f, 0.58f, 1f);
+        Color mutedTanText = new Color(0.85f, 0.74f, 0.60f, 1f);
         Color warmGoldHeader = new Color(0.98f, 0.80f, 0.36f, 1f);
         Color warningBannerBg = new Color(0.68f, 0.16f, 0.14f, 0.98f);
         Color darkInkText = new Color(0.15f, 0.08f, 0.06f, 1f);
 
-        // Compact bottom-anchored container (1320 x 356, y = 16) leaving generous viewport above for player + animal
+        // Flush Bottom-Stretch container (zero bottom margin, 372px total = 44px top tabs + 328px dock)
         GameObject rootGo = CreateUIObject("AnimalEncounterUI", canvasTransform);
         RectTransform rootRect = rootGo.GetComponent<RectTransform>();
-        rootRect.anchorMin = new Vector2(0.5f, 0f);
-        rootRect.anchorMax = new Vector2(0.5f, 0f);
+        rootRect.anchorMin = new Vector2(0f, 0f);
+        rootRect.anchorMax = new Vector2(1f, 0f);
         rootRect.pivot = new Vector2(0.5f, 0f);
-        rootRect.anchoredPosition = new Vector2(0f, 16f);
-        rootRect.sizeDelta = new Vector2(1320f, 356f);
+        rootRect.anchoredPosition = Vector2.zero;
+        rootRect.sizeDelta = new Vector2(0f, 372f);
         CanvasGroup canvasGroup = rootGo.AddComponent<CanvasGroup>();
         canvasGroup.alpha = 1f;
 
         // =====================================================================
-        // TOP FLOATING TABS (Speaker "You" w/ Hero Mini-Icon | Dynamic Status Banner | Step Counter)
+        // TOP FLOATING TABS (Centered 1360px bar directly above the flush dock)
         // =====================================================================
+        GameObject topTabsRow = CreateUIObject("TopTabsContainer", rootGo.transform);
+        RectTransform ttrRect = topTabsRow.GetComponent<RectTransform>();
+        ttrRect.anchorMin = new Vector2(0.5f, 1f);
+        ttrRect.anchorMax = new Vector2(0.5f, 1f);
+        ttrRect.pivot = new Vector2(0.5f, 1f);
+        ttrRect.anchoredPosition = Vector2.zero;
+        ttrRect.sizeDelta = new Vector2(1360f, 44f);
 
         // 1. "You" Speaker Tab with compact chosen Boy/Girl mini portrait
-        GameObject speakerTabGo = CreateUIObject("SpeakerTab", rootGo.transform);
+        GameObject speakerTabGo = CreateUIObject("SpeakerTab", topTabsRow.transform);
         RectTransform stRect = speakerTabGo.GetComponent<RectTransform>();
         stRect.anchorMin = new Vector2(0f, 1f);
         stRect.anchorMax = new Vector2(0f, 1f);
         stRect.pivot = new Vector2(0f, 1f);
-        stRect.anchoredPosition = new Vector2(18f, 0f);
-        stRect.sizeDelta = new Vector2(154f, 44f);
+        stRect.anchoredPosition = new Vector2(16f, 0f);
+        stRect.sizeDelta = new Vector2(156f, 44f);
         Image stImg = speakerTabGo.AddComponent<Image>();
         ApplyBoxSpriteOrFallback(stImg, speakerTabSprite, darkEspressoBg);
 
@@ -152,21 +178,21 @@ public static class EncounterUIBuilder
         playerPortraitImg.sprite = PlayerCharacterLoader.IsGirlSelected() ? girlPortraitSprite : boyPortraitSprite;
 
         TMP_Text speakerTabText = CreateTMP("SpeakerTabText", speakerTabGo.transform, resolvedFont, crispShadowMat,
-            "You", 20f, FontStyles.Bold, creamWhiteText, TextAlignmentOptions.MidlineLeft);
+            "You", 20, FontStyles.Bold, creamWhiteText, TextAlignmentOptions.MidlineLeft);
         RectTransform sttRect = speakerTabText.rectTransform;
         sttRect.anchorMin = Vector2.zero;
         sttRect.anchorMax = Vector2.one;
         sttRect.offsetMin = new Vector2(52f, 0f);
         sttRect.offsetMax = new Vector2(-10f, 0f);
 
-        // 2. Dynamic Status Banner Pill (center, color & icon change with animal comfort state!)
-        GameObject warningBanner = CreateUIObject("WarningBanner", rootGo.transform);
+        // 2. Dynamic Status Banner Pill (center)
+        GameObject warningBanner = CreateUIObject("WarningBanner", topTabsRow.transform);
         RectTransform warnRect = warningBanner.GetComponent<RectTransform>();
         warnRect.anchorMin = new Vector2(0.5f, 1f);
         warnRect.anchorMax = new Vector2(0.5f, 1f);
         warnRect.pivot = new Vector2(0.5f, 1f);
-        warnRect.anchoredPosition = new Vector2(-6f, -2f);
-        warnRect.sizeDelta = new Vector2(780f, 40f);
+        warnRect.anchoredPosition = new Vector2(0f, -2f);
+        warnRect.sizeDelta = new Vector2(820f, 40f);
         Image warnBgImg = warningBanner.AddComponent<Image>();
         warnBgImg.color = warningBannerBg;
 
@@ -180,40 +206,40 @@ public static class EncounterUIBuilder
         wiRect.anchorMax = new Vector2(0f, 0.5f);
         wiRect.pivot = new Vector2(0f, 0.5f);
         wiRect.anchoredPosition = new Vector2(14f, 0f);
-        wiRect.sizeDelta = new Vector2(28f, 28f); // Square aspect-safe box + preserveAspect = true
+        wiRect.sizeDelta = new Vector2(28f, 28f);
         Image warnIconImg = warnIconGo.AddComponent<Image>();
         warnIconImg.sprite = warningIconSprite;
         warnIconImg.preserveAspect = true;
         warnIconImg.raycastTarget = false;
 
         TMP_Text warningText = CreateTMP("WarningText", warningBanner.transform, resolvedFont, crispShadowMat,
-            "Warning! Aggressive stray animal ahead", 19f, FontStyles.Bold, creamWhiteText, TextAlignmentOptions.Center);
+            "Warning! Aggressive stray animal ahead", 20, FontStyles.Bold, creamWhiteText, TextAlignmentOptions.Center);
         StretchWithPadding(warningText.rectTransform, 48f, 18f, 0f, 0f);
 
-        // 3. Clean Step Counter Pill (top-right — NO duplicate treat counter!)
-        GameObject stepTab = CreateUIObject("StepCounterTab", rootGo.transform);
+        // 3. Clean Step Counter Pill (top-right — no duplicate treat counter)
+        GameObject stepTab = CreateUIObject("StepCounterTab", topTabsRow.transform);
         RectTransform stepTabRect = stepTab.GetComponent<RectTransform>();
         stepTabRect.anchorMin = new Vector2(1f, 1f);
         stepTabRect.anchorMax = new Vector2(1f, 1f);
         stepTabRect.pivot = new Vector2(1f, 1f);
-        stepTabRect.anchoredPosition = new Vector2(-18f, 0f);
-        stepTabRect.sizeDelta = new Vector2(168f, 44f);
+        stepTabRect.anchoredPosition = new Vector2(-16f, 0f);
+        stepTabRect.sizeDelta = new Vector2(172f, 44f);
         Image stepTabImg = stepTab.AddComponent<Image>();
         ApplyBoxSpriteOrFallback(stepTabImg, speakerTabSprite, darkEspressoBg);
 
         TMP_Text stageProgressText = CreateTMP("StageProgressText", stepTab.transform, resolvedFont, crispShadowMat,
-            "Step 1 / 5", 19f, FontStyles.Bold, warmGoldHeader, TextAlignmentOptions.Center);
+            "Step 1 / 5", 20, FontStyles.Bold, warmGoldHeader, TextAlignmentOptions.Center);
         StretchFull(stageProgressText.rectTransform);
 
         // =====================================================================
-        // MAIN WOOD-FRAMED DIALOGUE BOX (Compact 316px body below floating tabs)
+        // MAIN WOOD-FRAMED DIALOGUE DOCK (Flush edge-to-edge along bottom, 328px tall)
         // =====================================================================
         GameObject mainFrameGo = CreateUIObject("MainDialogueFrame", rootGo.transform);
         RectTransform mfRect = mainFrameGo.GetComponent<RectTransform>();
         mfRect.anchorMin = Vector2.zero;
         mfRect.anchorMax = Vector2.one;
         mfRect.offsetMin = Vector2.zero;
-        mfRect.offsetMax = new Vector2(0f, -40f);
+        mfRect.offsetMax = new Vector2(0f, -44f);
 
         Image mfImg = mainFrameGo.AddComponent<Image>();
         ApplyBoxSpriteOrFallback(mfImg, boxFrameSprite, darkEspressoBg);
@@ -224,11 +250,21 @@ public static class EncounterUIBuilder
             frameOutline.effectDistance = new Vector2(4f, -4f);
         }
 
-        GameObject stageContent = CreateUIObject("StageContentRoot", mainFrameGo.transform);
-        StretchWithPadding(stageContent.GetComponent<RectTransform>(), 24f, 24f, 18f, 18f);
+        // Centered inner safe-area (1360px wide) inside the full-width bottom dock
+        GameObject innerContentArea = CreateUIObject("InnerContentSafeArea", mainFrameGo.transform);
+        RectTransform icaRect = innerContentArea.GetComponent<RectTransform>();
+        icaRect.anchorMin = new Vector2(0.5f, 0f);
+        icaRect.anchorMax = new Vector2(0.5f, 1f);
+        icaRect.pivot = new Vector2(0.5f, 0.5f);
+        icaRect.anchoredPosition = Vector2.zero;
+        icaRect.sizeDelta = new Vector2(1360f, 0f);
+
+        // Usable inner height: 328 - 16 (top) - 16 (bottom) = 296px
+        GameObject stageContent = CreateUIObject("StageContentRoot", innerContentArea.transform);
+        StretchWithPadding(stageContent.GetComponent<RectTransform>(), 24f, 24f, 16f, 16f);
 
         // =====================================================================
-        // LEFT COLUMN: Focused, Centered Animal Status Card (292px wide)
+        // LEFT COLUMN: Non-Overlapping VerticalLayoutGroup Animal Profile Card (312px wide)
         // =====================================================================
         GameObject leftColumn = CreateUIObject("AnimalStatusColumn", stageContent.transform);
         RectTransform lcRect = leftColumn.GetComponent<RectTransform>();
@@ -236,86 +272,87 @@ public static class EncounterUIBuilder
         lcRect.anchorMax = new Vector2(0f, 1f);
         lcRect.pivot = new Vector2(0f, 0.5f);
         lcRect.anchoredPosition = Vector2.zero;
-        lcRect.sizeDelta = new Vector2(292f, 0f);
+        lcRect.sizeDelta = new Vector2(312f, 0f);
 
         Image lcBg = leftColumn.AddComponent<Image>();
         lcBg.color = innerSubPanelBg;
 
-        // Centered Primary Animal Portrait (larger, clean focal point!)
-        GameObject animalPortraitFrame = CreateUIObject("AnimalPortraitBox", leftColumn.transform);
+        VerticalLayoutGroup leftVlg = leftColumn.AddComponent<VerticalLayoutGroup>();
+        leftVlg.padding = new RectOffset(16, 16, 12, 12);
+        leftVlg.spacing = 6f;
+        leftVlg.childAlignment = TextAnchor.UpperCenter;
+        leftVlg.childControlWidth = true;
+        leftVlg.childControlHeight = true;
+        leftVlg.childForceExpandWidth = true;
+        leftVlg.childForceExpandHeight = false;
+
+        // Row 1: Compact Centered Animal Portrait Frame (92x92)
+        GameObject portraitRow = CreateUIObject("PortraitRow", leftColumn.transform);
+        LayoutElement portraitRowLe = portraitRow.AddComponent<LayoutElement>();
+        portraitRowLe.preferredHeight = 92f;
+        portraitRowLe.minHeight = 92f;
+
+        GameObject animalPortraitFrame = CreateUIObject("AnimalPortraitBox", portraitRow.transform);
         RectTransform apfRect = animalPortraitFrame.GetComponent<RectTransform>();
-        apfRect.anchorMin = new Vector2(0.5f, 1f);
-        apfRect.anchorMax = new Vector2(0.5f, 1f);
-        apfRect.pivot = new Vector2(0.5f, 1f);
-        apfRect.anchoredPosition = new Vector2(0f, -12f);
-        apfRect.sizeDelta = new Vector2(104f, 104f);
+        apfRect.anchorMin = new Vector2(0.5f, 0.5f);
+        apfRect.anchorMax = new Vector2(0.5f, 0.5f);
+        apfRect.pivot = new Vector2(0.5f, 0.5f);
+        apfRect.anchoredPosition = Vector2.zero;
+        apfRect.sizeDelta = new Vector2(92f, 92f);
         Image apfImg = animalPortraitFrame.AddComponent<Image>();
         ApplyBoxSpriteOrFallback(apfImg, portraitBoxSprite, tanWoodBorder);
 
         GameObject animalPortraitGo = CreateUIObject("AnimalPortraitImage", animalPortraitFrame.transform);
-        StretchWithPadding(animalPortraitGo.GetComponent<RectTransform>(), 9f, 9f, 9f, 9f);
+        StretchWithPadding(animalPortraitGo.GetComponent<RectTransform>(), 8f, 8f, 8f, 8f);
         Image animalPortraitImg = animalPortraitGo.AddComponent<Image>();
         animalPortraitImg.preserveAspect = true;
 
-        // Animal Name + Species (centered cleanly below portrait)
+        // Row 2: Animal Name (MILO) — crisp 24pt bold gold
         TMP_Text animalNameText = CreateTMP("AnimalName", leftColumn.transform, resolvedFont, crispShadowMat,
-            "MILO", 22f, FontStyles.Bold, warmGoldHeader, TextAlignmentOptions.Center);
-        RectTransform anRect = animalNameText.rectTransform;
-        anRect.anchorMin = new Vector2(0f, 1f);
-        anRect.anchorMax = new Vector2(1f, 1f);
-        anRect.pivot = new Vector2(0.5f, 1f);
-        anRect.anchoredPosition = new Vector2(0f, -120f);
-        anRect.sizeDelta = new Vector2(-16f, 26f);
+            "MILO", 24, FontStyles.Bold, warmGoldHeader, TextAlignmentOptions.Center);
+        LayoutElement nameLe = animalNameText.gameObject.AddComponent<LayoutElement>();
+        nameLe.preferredHeight = 30f;
+        nameLe.minHeight = 30f;
 
+        // Row 3: Species / Breed (Stray Dog) — crisp 18pt tan
         TMP_Text animalSpeciesText = CreateTMP("AnimalSpecies", leftColumn.transform, resolvedFont, crispShadowMat,
-            "Stray Dog", 17f, FontStyles.Normal, mutedTanText, TextAlignmentOptions.Center);
-        RectTransform asRect = animalSpeciesText.rectTransform;
-        asRect.anchorMin = new Vector2(0f, 1f);
-        asRect.anchorMax = new Vector2(1f, 1f);
-        asRect.pivot = new Vector2(0.5f, 1f);
-        asRect.anchoredPosition = new Vector2(0f, -145f);
-        asRect.sizeDelta = new Vector2(-16f, 22f);
+            "Stray Dog", 18, FontStyles.Normal, mutedTanText, TextAlignmentOptions.Center);
+        LayoutElement speciesLe = animalSpeciesText.gameObject.AddComponent<LayoutElement>();
+        speciesLe.preferredHeight = 24f;
+        speciesLe.minHeight = 24f;
 
-        // Concise Behavior Cue (readable 16.5pt, never cramped)
-        TMP_Text behaviorCueText = CreateTMP("BehaviorCueText", leftColumn.transform, resolvedFont, crispShadowMat,
-            "Growling • Backing away", 16.5f, FontStyles.Bold, new Color(1.00f, 0.76f, 0.58f, 1f), TextAlignmentOptions.Center);
-        RectTransform bcRect = behaviorCueText.rectTransform;
-        bcRect.anchorMin = new Vector2(0f, 1f);
-        bcRect.anchorMax = new Vector2(1f, 1f);
-        bcRect.pivot = new Vector2(0.5f, 1f);
-        bcRect.anchoredPosition = new Vector2(0f, -172f);
-        bcRect.sizeDelta = new Vector2(-20f, 38f);
-        behaviorCueText.textWrappingMode = TextWrappingModes.Normal;
-
-        // Comfort / Trust Gauge (bottom of sidebar — clean, readable, NO cramped tiny footnote!)
+        // Row 4: Trust / Comfort Section (Status Label + 4 Pixel Hearts + Smooth Bar) inside its own clean VLG
         GameObject trustContainer = CreateUIObject("TrustContainer", leftColumn.transform);
-        RectTransform trustRect = trustContainer.GetComponent<RectTransform>();
-        trustRect.anchorMin = new Vector2(0f, 0f);
-        trustRect.anchorMax = new Vector2(1f, 0f);
-        trustRect.pivot = new Vector2(0.5f, 0f);
-        trustRect.anchoredPosition = new Vector2(0f, 10f);
-        trustRect.sizeDelta = new Vector2(-24f, 64f);
+        LayoutElement trustLe = trustContainer.AddComponent<LayoutElement>();
+        trustLe.preferredHeight = 84f;
+        trustLe.minHeight = 84f;
+        trustLe.flexibleHeight = 1f;
 
+        VerticalLayoutGroup trustVlg = trustContainer.AddComponent<VerticalLayoutGroup>();
+        trustVlg.padding = new RectOffset(4, 4, 4, 2);
+        trustVlg.spacing = 6f;
+        trustVlg.childAlignment = TextAnchor.LowerCenter;
+        trustVlg.childControlWidth = true;
+        trustVlg.childControlHeight = true;
+        trustVlg.childForceExpandWidth = true;
+        trustVlg.childForceExpandHeight = false;
+
+        // Concise Status Label (e.g. "FEARFUL", "CAUTIOUS", "CALMING DOWN", "MORE COMFORTABLE")
         TMP_Text trustLabel = CreateTMP("TrustStateLabel", trustContainer.transform, resolvedFont, crispShadowMat,
-            "COMFORT: FEARFUL", 16.5f, FontStyles.Bold, creamWhiteText, TextAlignmentOptions.TopLeft);
-        RectTransform tlRect = trustLabel.rectTransform;
-        tlRect.anchorMin = new Vector2(0f, 1f);
-        tlRect.anchorMax = new Vector2(1f, 1f);
-        tlRect.pivot = new Vector2(0.5f, 1f);
-        tlRect.anchoredPosition = Vector2.zero;
-        tlRect.sizeDelta = new Vector2(0f, 22f);
+            "FEARFUL", 18, FontStyles.Bold, TrustManager.GetStateColor(TrustState.Fearful), TextAlignmentOptions.Center);
+        LayoutElement tlLe = trustLabel.gameObject.AddComponent<LayoutElement>();
+        tlLe.preferredHeight = 24f;
+        tlLe.minHeight = 24f;
 
-        // 4 Pixel Hearts (aligned right on same row as bar, or clean row above bar)
+        // 4 Centered Pixel Hearts Row
         GameObject heartsRow = CreateUIObject("TrustHeartsRow", trustContainer.transform);
-        RectTransform hrRect = heartsRow.GetComponent<RectTransform>();
-        hrRect.anchorMin = new Vector2(0f, 1f);
-        hrRect.anchorMax = new Vector2(1f, 1f);
-        hrRect.pivot = new Vector2(0.5f, 1f);
-        hrRect.anchoredPosition = new Vector2(0f, -24f);
-        hrRect.sizeDelta = new Vector2(0f, 22f);
+        LayoutElement hrLe = heartsRow.AddComponent<LayoutElement>();
+        hrLe.preferredHeight = 26f;
+        hrLe.minHeight = 26f;
+
         HorizontalLayoutGroup hlg = heartsRow.AddComponent<HorizontalLayoutGroup>();
-        hlg.spacing = 8f;
-        hlg.childAlignment = TextAnchor.MiddleLeft;
+        hlg.spacing = 10f;
+        hlg.childAlignment = TextAnchor.MiddleCenter;
         hlg.childControlWidth = false;
         hlg.childControlHeight = false;
         hlg.childForceExpandWidth = false;
@@ -325,7 +362,7 @@ public static class EncounterUIBuilder
         for (int i = 0; i < 4; i++)
         {
             GameObject heartGo = CreateUIObject($"TrustHeart_{i + 1}", heartsRow.transform);
-            heartGo.GetComponent<RectTransform>().sizeDelta = new Vector2(22f, 20f);
+            heartGo.GetComponent<RectTransform>().sizeDelta = new Vector2(24f, 22f);
             Image heartImg = heartGo.AddComponent<Image>();
             heartImg.preserveAspect = true;
             heartImg.sprite = i == 0 ? heartFullSprite : heartEmptySprite;
@@ -334,12 +371,9 @@ public static class EncounterUIBuilder
 
         // Smooth Comfort Bar
         GameObject trustBarBgGo = CreateUIObject("TrustBarBg", trustContainer.transform);
-        RectTransform tbbRect = trustBarBgGo.GetComponent<RectTransform>();
-        tbbRect.anchorMin = new Vector2(0f, 0f);
-        tbbRect.anchorMax = new Vector2(1f, 0f);
-        tbbRect.pivot = new Vector2(0.5f, 0f);
-        tbbRect.anchoredPosition = Vector2.zero;
-        tbbRect.sizeDelta = new Vector2(0f, 14f);
+        LayoutElement tbbLe = trustBarBgGo.AddComponent<LayoutElement>();
+        tbbLe.preferredHeight = 14f;
+        tbbLe.minHeight = 14f;
         Image tbbImg = trustBarBgGo.AddComponent<Image>();
         tbbImg.color = new Color(0.08f, 0.04f, 0.03f, 1f);
 
@@ -354,66 +388,85 @@ public static class EncounterUIBuilder
         trustFillImg.color = TrustManager.GetStateColor(TrustState.Fearful);
 
         // =====================================================================
-        // SUBTLE VERTICAL DIVIDER LINE (Generous padding between Left & Right)
+        // SUBTLE VERTICAL DIVIDER LINE (Between Left Profile Card & Right Dialogue Panel)
         // =====================================================================
         GameObject dividerGo = CreateUIObject("VerticalDivider", stageContent.transform);
         RectTransform divRect = dividerGo.GetComponent<RectTransform>();
         divRect.anchorMin = new Vector2(0f, 0f);
         divRect.anchorMax = new Vector2(0f, 1f);
         divRect.pivot = new Vector2(0.5f, 0.5f);
-        divRect.anchoredPosition = new Vector2(310f, 0f);
-        divRect.sizeDelta = new Vector2(2f, -16f);
+        divRect.anchoredPosition = new Vector2(328f, 0f);
+        divRect.sizeDelta = new Vector2(2f, -12f);
         Image divImg = dividerGo.AddComponent<Image>();
         divImg.color = dividerLineColor;
 
         // =====================================================================
-        // RIGHT COLUMN: Stage Header + Typewriter Prompt + High-Contrast Choices
+        // RIGHT COLUMN: Spacious Stage Header + Larger Prompt + Evenly Distributed Choices
         // =====================================================================
         GameObject rightColumn = CreateUIObject("RightDialogueColumn", stageContent.transform);
         RectTransform rcRect = rightColumn.GetComponent<RectTransform>();
         rcRect.anchorMin = Vector2.zero;
         rcRect.anchorMax = Vector2.one;
-        rcRect.offsetMin = new Vector2(328f, 0f);
+        rcRect.offsetMin = new Vector2(346f, 0f);
         rcRect.offsetMax = Vector2.zero;
 
-        // Warm Gold Step Header (NO duplicate animal name on right!)
-        TMP_Text stageHeaderText = CreateTMP("StageHeaderText", rightColumn.transform, resolvedFont, crispShadowMat,
-            "RESCUE STEP 1: OBSERVE", 22f, FontStyles.Bold, warmGoldHeader, TextAlignmentOptions.TopLeft);
-        RectTransform shRect = stageHeaderText.rectTransform;
-        shRect.anchorMin = new Vector2(0f, 1f);
-        shRect.anchorMax = new Vector2(1f, 1f);
-        shRect.pivot = new Vector2(0.5f, 1f);
-        shRect.offsetMin = new Vector2(6f, -30f);
-        shRect.offsetMax = new Vector2(-6f, 0f);
+        // Top Header Row: Stage Title (left, 24pt bold gold) + Behavior Cue (right, 18pt warm peach)
+        GameObject headerRow = CreateUIObject("RightHeaderRow", rightColumn.transform);
+        RectTransform hdrRect = headerRow.GetComponent<RectTransform>();
+        hdrRect.anchorMin = new Vector2(0f, 1f);
+        hdrRect.anchorMax = new Vector2(1f, 1f);
+        hdrRect.pivot = new Vector2(0.5f, 1f);
+        hdrRect.anchoredPosition = Vector2.zero;
+        hdrRect.sizeDelta = new Vector2(0f, 32f);
 
-        // Prompt Panel
+        TMP_Text stageHeaderText = CreateTMP("StageHeaderText", headerRow.transform, resolvedFont, crispShadowMat,
+            "RESCUE STEP 1: OBSERVE", 24, FontStyles.Bold, warmGoldHeader, TextAlignmentOptions.MidlineLeft);
+        RectTransform shRect = stageHeaderText.rectTransform;
+        shRect.anchorMin = new Vector2(0f, 0f);
+        shRect.anchorMax = new Vector2(0.48f, 1f);
+        shRect.offsetMin = new Vector2(6f, 0f);
+        shRect.offsetMax = Vector2.zero;
+
+        // Behavior cue moved cleanly from cramped left card into spacious right header!
+        TMP_Text behaviorCueText = CreateTMP("BehaviorCueText", headerRow.transform, resolvedFont, crispShadowMat,
+            "Growling • Backing away • Tense posture", 18, FontStyles.Bold, new Color(1.00f, 0.78f, 0.60f, 1f), TextAlignmentOptions.MidlineRight);
+        RectTransform bcRect = behaviorCueText.rectTransform;
+        bcRect.anchorMin = new Vector2(0.48f, 0f);
+        bcRect.anchorMax = new Vector2(1f, 1f);
+        bcRect.offsetMin = new Vector2(8f, 0f);
+        bcRect.offsetMax = new Vector2(-6f, 0f);
+        behaviorCueText.overflowMode = TextOverflowModes.Truncate;
+
+        // Spacious Scenario Prompt Box (82px tall, 26pt bright cream-white text across 1-2 balanced lines)
         GameObject promptBox = CreateUIObject("PromptBox", rightColumn.transform);
         RectTransform pBoxRect = promptBox.GetComponent<RectTransform>();
         pBoxRect.anchorMin = new Vector2(0f, 1f);
         pBoxRect.anchorMax = new Vector2(1f, 1f);
         pBoxRect.pivot = new Vector2(0.5f, 1f);
-        pBoxRect.anchoredPosition = new Vector2(0f, -34f);
-        pBoxRect.sizeDelta = new Vector2(0f, 76f);
+        pBoxRect.anchoredPosition = new Vector2(0f, -36f);
+        pBoxRect.sizeDelta = new Vector2(0f, 82f);
         Image pBoxBg = promptBox.AddComponent<Image>();
         pBoxBg.color = innerSubPanelBg;
 
         TMP_Text promptBodyText = CreateTMP("PromptBodyText", promptBox.transform, resolvedFont, crispShadowMat,
             "You encountered an unfamiliar dog. It is growling and backing away. What should you do first?",
-            21f, FontStyles.Normal, creamWhiteText, TextAlignmentOptions.MidlineLeft);
-        StretchWithPadding(promptBodyText.rectTransform, 16f, 16f, 6f, 6f);
+            26, FontStyles.Normal, creamWhiteText, TextAlignmentOptions.MidlineLeft);
+        StretchWithPadding(promptBodyText.rectTransform, 20f, 20f, 8f, 8f);
         promptBodyText.textWrappingMode = TextWrappingModes.Normal;
+        promptBodyText.overflowMode = TextOverflowModes.Overflow;
+        promptBodyText.lineSpacing = 4f;
 
-        // High-Contrast Choice Buttons Container (bottom 162px)
+        // Lower Two-Thirds: 3 Evenly Distributed High-Contrast Choice Buttons (170px tall -> 50px each + 10px gaps)
         GameObject choicesContainer = CreateUIObject("ChoicesContainer", rightColumn.transform);
         RectTransform ccRect = choicesContainer.GetComponent<RectTransform>();
         ccRect.anchorMin = new Vector2(0f, 0f);
         ccRect.anchorMax = new Vector2(1f, 0f);
         ccRect.pivot = new Vector2(0.5f, 0f);
         ccRect.anchoredPosition = Vector2.zero;
-        ccRect.sizeDelta = new Vector2(0f, 162f);
+        ccRect.sizeDelta = new Vector2(0f, 170f);
 
         VerticalLayoutGroup vlg = choicesContainer.AddComponent<VerticalLayoutGroup>();
-        vlg.spacing = 8f;
+        vlg.spacing = 10f;
         vlg.childAlignment = TextAnchor.MiddleCenter;
         vlg.childControlWidth = true;
         vlg.childControlHeight = true;
@@ -428,12 +481,10 @@ public static class EncounterUIBuilder
         {
             char keyChar = (char)('A' + i);
 
-            // Outer crisp tan/wood border frame (highlights bright gold-tan on hover!)
             GameObject btnGo = CreateUIObject($"ChoiceButton_{keyChar}", choicesContainer.transform);
             Image borderImg = btnGo.AddComponent<Image>();
             borderImg.color = new Color(0.72f, 0.55f, 0.37f, 0.92f);
 
-            // Inner high-contrast medium-brown button fill
             GameObject innerBarGo = CreateUIObject("ChoiceBarInner", btnGo.transform);
             StretchWithPadding(innerBarGo.GetComponent<RectTransform>(), 3f, 3f, 3f, 3f);
             Image barImg = innerBarGo.AddComponent<Image>();
@@ -451,13 +502,13 @@ public static class EncounterUIBuilder
             Button btn = btnGo.AddComponent<Button>();
             btn.transition = Selectable.Transition.None;
 
-            // Left Pixel Pointing Hand Cursor (shows on hover/selection!)
+            // Left Pixel Pointing Hand Cursor (shows on hover/selection)
             GameObject pointerGo = CreateUIObject("HandPointer", innerBarGo.transform);
             RectTransform ptrRect = pointerGo.GetComponent<RectTransform>();
             ptrRect.anchorMin = new Vector2(0f, 0.5f);
             ptrRect.anchorMax = new Vector2(0f, 0.5f);
             ptrRect.pivot = new Vector2(0f, 0.5f);
-            ptrRect.anchoredPosition = new Vector2(10f, 0f);
+            ptrRect.anchoredPosition = new Vector2(12f, 0f);
             ptrRect.sizeDelta = new Vector2(28f, 24f);
             Image ptrImg = pointerGo.AddComponent<Image>();
             ptrImg.sprite = handPointerSprite;
@@ -465,42 +516,43 @@ public static class EncounterUIBuilder
             ptrImg.raycastTarget = false;
             ptrImg.enabled = false;
 
-            // Content container that shifts +6px right smoothly on hover/selection
+            // Content container (generous horizontal padding, shifts +6px right on hover)
             GameObject shiftGroupGo = CreateUIObject("ChoiceContentShift", innerBarGo.transform);
             RectTransform sgRect = shiftGroupGo.GetComponent<RectTransform>();
             sgRect.anchorMin = Vector2.zero;
             sgRect.anchorMax = Vector2.one;
-            sgRect.offsetMin = new Vector2(44f, 0f);
-            sgRect.offsetMax = new Vector2(-14f, 0f);
+            sgRect.offsetMin = new Vector2(48f, 0f);
+            sgRect.offsetMax = new Vector2(-20f, 0f);
 
-            // Crisp A / B / C Key Badge Pill
+            // Crisp A / B / C Key Badge Pill (36x34)
             GameObject keyBadgeGo = CreateUIObject("KeyBadge", shiftGroupGo.transform);
             RectTransform kbRect = keyBadgeGo.GetComponent<RectTransform>();
             kbRect.anchorMin = new Vector2(0f, 0.5f);
             kbRect.anchorMax = new Vector2(0f, 0.5f);
             kbRect.pivot = new Vector2(0f, 0.5f);
-            kbRect.anchoredPosition = new Vector2(0f, 0f);
-            kbRect.sizeDelta = new Vector2(32f, 30f);
+            kbRect.anchoredPosition = Vector2.zero;
+            kbRect.sizeDelta = new Vector2(36f, 34f);
             Image kbImg = keyBadgeGo.AddComponent<Image>();
             kbImg.color = new Color(0.20f, 0.12f, 0.09f, 1f);
 
             Outline kbOutline = keyBadgeGo.AddComponent<Outline>();
             kbOutline.effectColor = new Color(0.84f, 0.67f, 0.45f, 0.85f);
-            kbOutline.effectDistance = new Vector2(1.5f, -1.5f);
+            kbOutline.effectDistance = new Vector2(2f, -2f);
 
             TMP_Text kbText = CreateTMP("KeyLetter", keyBadgeGo.transform, resolvedFont, crispShadowMat,
-                keyChar.ToString(), 18f, FontStyles.Bold, warmGoldHeader, TextAlignmentOptions.Center);
+                keyChar.ToString(), 20, FontStyles.Bold, warmGoldHeader, TextAlignmentOptions.Center);
             StretchFull(kbText.rectTransform);
 
-            // Choice Text Label
+            // Choice Text Label — larger 22pt crisp whole-number font with generous padding
             TMP_Text btnText = CreateTMP("Label", shiftGroupGo.transform, resolvedFont, crispShadowMat,
-                "Choice option", 19.5f, FontStyles.Bold, creamWhiteText, TextAlignmentOptions.MidlineLeft);
+                "Choice option", 22, FontStyles.Bold, creamWhiteText, TextAlignmentOptions.MidlineLeft);
             RectTransform btRect = btnText.rectTransform;
             btRect.anchorMin = Vector2.zero;
             btRect.anchorMax = Vector2.one;
-            btRect.offsetMin = new Vector2(44f, 2f);
-            btRect.offsetMax = new Vector2(0f, -2f);
+            btRect.offsetMin = new Vector2(52f, 4f);
+            btRect.offsetMax = new Vector2(0f, -4f);
             btnText.textWrappingMode = TextWrappingModes.Normal;
+            btnText.overflowMode = TextOverflowModes.Truncate;
 
             EncounterChoiceHoverHighlight hover = btnGo.AddComponent<EncounterChoiceHoverHighlight>();
             hover.Configure(btn, barImg, borderImg, kbImg, kbText, ptrImg, sgRect, btnText);
@@ -510,14 +562,14 @@ public static class EncounterUIBuilder
             choiceBadgeTexts[i] = kbText;
         }
 
-        // Feedback Container (swaps cleanly in place of choices)
+        // Feedback Container (swaps cleanly into same 170px lower slot)
         GameObject feedbackContainer = CreateUIObject("FeedbackContainer", rightColumn.transform);
         RectTransform fcRect = feedbackContainer.GetComponent<RectTransform>();
         fcRect.anchorMin = new Vector2(0f, 0f);
         fcRect.anchorMax = new Vector2(1f, 0f);
         fcRect.pivot = new Vector2(0.5f, 0f);
         fcRect.anchoredPosition = Vector2.zero;
-        fcRect.sizeDelta = new Vector2(0f, 162f);
+        fcRect.sizeDelta = new Vector2(0f, 170f);
         Image feedbackBg = feedbackContainer.AddComponent<Image>();
         feedbackBg.color = new Color(0.15f, 0.31f, 0.20f, 0.98f);
 
@@ -526,37 +578,38 @@ public static class EncounterUIBuilder
         fbiRect.anchorMin = new Vector2(0f, 1f);
         fbiRect.anchorMax = new Vector2(0f, 1f);
         fbiRect.pivot = new Vector2(0f, 1f);
-        fbiRect.anchoredPosition = new Vector2(16f, -12f);
+        fbiRect.anchoredPosition = new Vector2(18f, -12f);
         fbiRect.sizeDelta = new Vector2(28f, 28f);
         Image fbIconImg = fbIconGo.AddComponent<Image>();
         fbIconImg.sprite = checkIconSprite;
         fbIconImg.preserveAspect = true;
 
         TMP_Text feedbackTitle = CreateTMP("FeedbackTitle", feedbackContainer.transform, resolvedFont, crispShadowMat,
-            "Great Decision!", 21f, FontStyles.Bold, new Color(0.66f, 0.97f, 0.69f, 1f), TextAlignmentOptions.TopLeft);
+            "Great Decision!", 24, FontStyles.Bold, new Color(0.66f, 0.97f, 0.69f, 1f), TextAlignmentOptions.TopLeft);
         RectTransform ftRect = feedbackTitle.rectTransform;
         ftRect.anchorMin = new Vector2(0f, 1f);
         ftRect.anchorMax = new Vector2(1f, 1f);
         ftRect.pivot = new Vector2(0.5f, 1f);
-        ftRect.offsetMin = new Vector2(54f, -40f);
-        ftRect.offsetMax = new Vector2(-16f, -10f);
+        ftRect.offsetMin = new Vector2(56f, -42f);
+        ftRect.offsetMax = new Vector2(-18f, -10f);
 
         TMP_Text feedbackBody = CreateTMP("FeedbackBody", feedbackContainer.transform, resolvedFont, crispShadowMat,
-            "Educational explanation appears here.", 18.5f, FontStyles.Normal, creamWhiteText, TextAlignmentOptions.TopLeft);
+            "Educational explanation appears here.", 21, FontStyles.Normal, creamWhiteText, TextAlignmentOptions.TopLeft);
         RectTransform fbRect = feedbackBody.rectTransform;
         fbRect.anchorMin = Vector2.zero;
         fbRect.anchorMax = Vector2.one;
-        fbRect.offsetMin = new Vector2(18f, 54f);
-        fbRect.offsetMax = new Vector2(-18f, -44f);
+        fbRect.offsetMin = new Vector2(20f, 56f);
+        fbRect.offsetMax = new Vector2(-20f, -46f);
         feedbackBody.textWrappingMode = TextWrappingModes.Normal;
+        feedbackBody.overflowMode = TextOverflowModes.Overflow;
 
         GameObject fbBtnGo = CreateUIObject("FeedbackActionButton", feedbackContainer.transform);
         RectTransform fbBtnRect = fbBtnGo.GetComponent<RectTransform>();
         fbBtnRect.anchorMin = new Vector2(1f, 0f);
         fbBtnRect.anchorMax = new Vector2(1f, 0f);
         fbBtnRect.pivot = new Vector2(1f, 0f);
-        fbBtnRect.anchoredPosition = new Vector2(-14f, 10f);
-        fbBtnRect.sizeDelta = new Vector2(210f, 42f);
+        fbBtnRect.anchoredPosition = new Vector2(-16f, 10f);
+        fbBtnRect.sizeDelta = new Vector2(220f, 44f);
         Image fbBtnImg = fbBtnGo.AddComponent<Image>();
         if (goldBtnSprite != null)
         {
@@ -570,7 +623,7 @@ public static class EncounterUIBuilder
         Button feedbackActionBtn = fbBtnGo.AddComponent<Button>();
 
         TMP_Text feedbackActionBtnText = CreateTMP("ButtonText", fbBtnGo.transform, resolvedFont, null,
-            "Continue  >", 19f, FontStyles.Bold, darkInkText, TextAlignmentOptions.Center);
+            "Continue  >", 21, FontStyles.Bold, darkInkText, TextAlignmentOptions.Center);
         StretchFull(feedbackActionBtnText.rectTransform);
 
         feedbackContainer.SetActive(false);
@@ -578,8 +631,8 @@ public static class EncounterUIBuilder
         // =====================================================================
         // COMPLETION PANEL (Selected Boy/Girl Hero + Rescued Animal side-by-side)
         // =====================================================================
-        GameObject completionPanel = CreateUIObject("CompletionPanelRoot", mainFrameGo.transform);
-        StretchWithPadding(completionPanel.GetComponent<RectTransform>(), 24f, 24f, 18f, 18f);
+        GameObject completionPanel = CreateUIObject("CompletionPanelRoot", innerContentArea.transform);
+        StretchWithPadding(completionPanel.GetComponent<RectTransform>(), 24f, 24f, 16f, 16f);
         Image compBg = completionPanel.AddComponent<Image>();
         compBg.color = innerSubPanelBg;
 
@@ -588,7 +641,7 @@ public static class EncounterUIBuilder
         chfRect.anchorMin = new Vector2(0f, 0.5f);
         chfRect.anchorMax = new Vector2(0f, 0.5f);
         chfRect.pivot = new Vector2(0f, 0.5f);
-        chfRect.anchoredPosition = new Vector2(30f, 0f);
+        chfRect.anchoredPosition = new Vector2(32f, 0f);
         chfRect.sizeDelta = new Vector2(132f, 132f);
         Image chfImg = compHeroFrame.AddComponent<Image>();
         ApplyBoxSpriteOrFallback(chfImg, portraitBoxSprite, tanWoodBorder);
@@ -605,7 +658,7 @@ public static class EncounterUIBuilder
             hbRect.anchorMin = new Vector2(0f, 0.5f);
             hbRect.anchorMax = new Vector2(0f, 0.5f);
             hbRect.pivot = new Vector2(0f, 0.5f);
-            hbRect.anchoredPosition = new Vector2(174f, 0f);
+            hbRect.anchoredPosition = new Vector2(176f, 0f);
             hbRect.sizeDelta = new Vector2(34f, 32f);
             Image hbImg = heartBridgeGo.AddComponent<Image>();
             hbImg.sprite = heartFullSprite;
@@ -617,7 +670,7 @@ public static class EncounterUIBuilder
         cafRect.anchorMin = new Vector2(0f, 0.5f);
         cafRect.anchorMax = new Vector2(0f, 0.5f);
         cafRect.pivot = new Vector2(0f, 0.5f);
-        cafRect.anchoredPosition = new Vector2(220f, 0f);
+        cafRect.anchoredPosition = new Vector2(222f, 0f);
         cafRect.sizeDelta = new Vector2(132f, 132f);
         Image cafImg = compAnimalFrame.AddComponent<Image>();
         ApplyBoxSpriteOrFallback(cafImg, portraitBoxSprite, tanWoodBorder);
@@ -628,34 +681,35 @@ public static class EncounterUIBuilder
         compPortraitImg.preserveAspect = true;
 
         TMP_Text compTitleText = CreateTMP("CompletionTitle", completionPanel.transform, resolvedFont, crispShadowMat,
-            "RESCUE SUCCESSFUL!", 32f, FontStyles.Bold, new Color(0.66f, 0.97f, 0.69f, 1f), TextAlignmentOptions.TopLeft);
+            "RESCUE SUCCESSFUL!", 34, FontStyles.Bold, new Color(0.66f, 0.97f, 0.69f, 1f), TextAlignmentOptions.TopLeft);
         RectTransform ctRect = compTitleText.rectTransform;
         ctRect.anchorMin = new Vector2(0f, 1f);
         ctRect.anchorMax = new Vector2(1f, 1f);
         ctRect.pivot = new Vector2(0f, 1f);
-        ctRect.offsetMin = new Vector2(382f, -72f);
+        ctRect.offsetMin = new Vector2(384f, -74f);
         ctRect.offsetMax = new Vector2(-28f, -24f);
 
         TMP_Text compMessageText = CreateTMP("CompletionMessage", completionPanel.transform, resolvedFont, crispShadowMat,
             "Milo has been safely assisted and added to the PAWLSE shelter collection.",
-            21f, FontStyles.Normal, creamWhiteText, TextAlignmentOptions.TopLeft);
+            24, FontStyles.Normal, creamWhiteText, TextAlignmentOptions.TopLeft);
         RectTransform cmRect = compMessageText.rectTransform;
         cmRect.anchorMin = new Vector2(0f, 1f);
         cmRect.anchorMax = new Vector2(1f, 1f);
         cmRect.pivot = new Vector2(0f, 1f);
-        cmRect.offsetMin = new Vector2(382f, -156f);
-        cmRect.offsetMax = new Vector2(-28f, -80f);
+        cmRect.offsetMin = new Vector2(384f, -168f);
+        cmRect.offsetMax = new Vector2(-28f, -82f);
         compMessageText.textWrappingMode = TextWrappingModes.Normal;
+        compMessageText.overflowMode = TextOverflowModes.Overflow;
 
         TMP_Text compCollectionText = CreateTMP("CompletionCollectionText", completionPanel.transform, resolvedFont, crispShadowMat,
             "PAWLSE Shelter Collection: 1 Animal Assisted",
-            19f, FontStyles.Bold, warmGoldHeader, TextAlignmentOptions.BottomLeft);
+            20, FontStyles.Bold, warmGoldHeader, TextAlignmentOptions.BottomLeft);
         RectTransform colRect = compCollectionText.rectTransform;
         colRect.anchorMin = new Vector2(0f, 0f);
         colRect.anchorMax = new Vector2(0.72f, 0f);
         colRect.pivot = new Vector2(0f, 0f);
-        colRect.offsetMin = new Vector2(382f, 28f);
-        colRect.offsetMax = new Vector2(0f, 62f);
+        colRect.offsetMin = new Vector2(384f, 28f);
+        colRect.offsetMax = new Vector2(0f, 64f);
 
         GameObject compBtnGo = CreateUIObject("CompletionContinueButton", completionPanel.transform);
         RectTransform cbRect = compBtnGo.GetComponent<RectTransform>();
@@ -663,7 +717,7 @@ public static class EncounterUIBuilder
         cbRect.anchorMax = new Vector2(1f, 0f);
         cbRect.pivot = new Vector2(1f, 0f);
         cbRect.anchoredPosition = new Vector2(-24f, 20f);
-        cbRect.sizeDelta = new Vector2(260f, 50f);
+        cbRect.sizeDelta = new Vector2(270f, 52f);
         Image compBtnImg = compBtnGo.AddComponent<Image>();
         if (goldBtnSprite != null)
         {
@@ -677,7 +731,7 @@ public static class EncounterUIBuilder
         Button compContinueBtn = compBtnGo.AddComponent<Button>();
 
         TMP_Text compBtnText = CreateTMP("ButtonText", compBtnGo.transform, resolvedFont, null,
-            "Continue Exploring", 20f, FontStyles.Bold, darkInkText, TextAlignmentOptions.Center);
+            "Continue Exploring", 22, FontStyles.Bold, darkInkText, TextAlignmentOptions.Center);
         StretchFull(compBtnText.rectTransform);
 
         completionPanel.SetActive(false);
@@ -780,6 +834,7 @@ public static class EncounterUIBuilder
     {
         GameObject go = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer));
         go.transform.SetParent(parent, false);
+        go.transform.localScale = Vector3.one;
         return go;
     }
 
@@ -789,12 +844,13 @@ public static class EncounterUIBuilder
         TMP_FontAsset font,
         Material sharedMaterial,
         string text,
-        float fontSize,
+        int fontSize,
         FontStyles style,
         Color color,
         TextAlignmentOptions alignment)
     {
         GameObject go = CreateUIObject(name, parent);
+        go.transform.localScale = Vector3.one;
         TextMeshProUGUI tmp = go.AddComponent<TextMeshProUGUI>();
         if (font != null) tmp.font = font;
         if (sharedMaterial != null) tmp.fontSharedMaterial = sharedMaterial;
@@ -820,7 +876,7 @@ public static class EncounterUIBuilder
     {
         rect.anchorMin = Vector2.zero;
         rect.anchorMax = Vector2.one;
-        rect.offsetMin = new Vector2(left, bottom);
-        rect.offsetMax = new Vector2(-right, -top);
+        rect.offsetMin = new Vector2(Mathf.Round(left), Mathf.Round(bottom));
+        rect.offsetMax = new Vector2(-Mathf.Round(right), -Mathf.Round(top));
     }
 }

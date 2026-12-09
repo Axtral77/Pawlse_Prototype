@@ -5,6 +5,11 @@ public class PlayerMovement : MonoBehaviour
     [Header("Movement Settings")]
     [SerializeField] private float speed = 6f;
 
+    [Header("Horizontal Bounds")]
+    [SerializeField] private bool useHorizontalBounds;
+    [SerializeField] private float minX = -27.76f;
+    [SerializeField] private float maxX = 45.76f;
+
     [Header("Character Components")]
     [SerializeField] private SpriteRenderer spriteRenderer;
     [SerializeField] private Animator animator;
@@ -116,6 +121,16 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Sets horizontal movement boundaries so the player walks smoothly across the full park without leaving the edges.
+    /// </summary>
+    public void SetHorizontalBounds(float leftBoundX, float rightBoundX)
+    {
+        useHorizontalBounds = true;
+        minX = Mathf.Min(leftBoundX, rightBoundX);
+        maxX = Mathf.Max(leftBoundX, rightBoundX);
+    }
+
     private void HandleMovement()
     {
         // Get horizontal input from the keyboard
@@ -128,6 +143,19 @@ public class PlayerMovement : MonoBehaviour
 
         // Move the character
         transform.Translate(movement);
+
+        // Clamp within park horizontal bounds if configured
+        if (useHorizontalBounds)
+        {
+            Vector3 pos = transform.position;
+            float clampedX = Mathf.Clamp(pos.x, minX, maxX);
+            if (!Mathf.Approximately(clampedX, pos.x))
+            {
+                pos.x = clampedX;
+                transform.position = pos;
+                isRunning = false;
+            }
+        }
 
         // Transition between Idle and Run animations
         if (animator != null)
